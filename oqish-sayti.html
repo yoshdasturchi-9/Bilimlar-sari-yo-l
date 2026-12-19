@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Dasturlarni oʻrganish: testlar</title>
+<meta name="claude:search" content="Excel, Word, Scratch, PowerPoint va HTML+CSS ni oʻrganish uchun test sayti. Savollar oson, oʻrtacha, qiyin va expert darajalarga boʻlingan; test va yozma javobli savollar bor. Oʻquv test ilovasi, quiz. Ism va familiya yoziladi, barcha darajalar yechilgach sertifikat beriladi. Rang: oltin va qizil. Excel, Word, Scratch, PowerPoint, HTML+CSS va Python fanlari bo‘yicha testlar, har biriga vaqt chegarasi, savollar ballanadi va ishtirokchilar reytingi koʻrsatiladi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Playfair+Display:wght@600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3a0710;--fg:#fff1c9;--card:#561019;--bd:#7d2330;--ac:#e5b73b;--ok:#86efac;--bad:#ff9a9a;--mut:#e3c98a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3a0710;--fg:#fff1c9;--card:#561019;--bd:#7d2330;--ac:#e5b73b;--ok:#86efac;--bad:#ff9a9a;--mut:#e3c98a}}
+:root[data-theme="dark"]{--bg:#3a0710;--fg:#fff1c9;--card:#561019;--bd:#7d2330;--ac:#e5b73b;--ok:#86efac;--bad:#ff9a9a;--mut:#e3c98a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+#app{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:.2em 0}
+h1{font-size:2rem;font-weight:800;line-height:1.1}
+.sub{color:var(--mut);margin:.4em 0 1.2em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:2px solid var(--fg);border-radius:6px;padding:14px;text-align:left;color:var(--fg);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:4px 4px 0 var(--ac)}
+.card span{font-size:1.8rem}.card b{font-size:1.1rem}.card small{color:var(--mut)}
+.card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ac)}
+.back{background:none;border:0;color:var(--ac);font:inherit;font-weight:600;padding:6px 0;cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tab{border:2px solid var(--fg);background:var(--card);color:var(--fg);border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+.tab.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:700}
+.box{background:var(--card);border:2px solid var(--fg);border-radius:6px;padding:16px}
+.q{font-size:1.1rem;font-weight:600;margin:.5em 0 .9em}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 12px;border:2px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+textarea{width:100%;padding:10px;border:2px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;resize:vertical}
+.btn{margin-top:10px;padding:10px 16px;border:2px solid var(--fg);border-radius:6px;background:var(--ac);color:var(--bg);font:inherit;font-weight:700;cursor:pointer}
+.fb{margin-top:12px;padding:10px;border-left:4px solid var(--ac);background:var(--bg)}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1,h2{color:var(--ac)}
+h2 small{font-size:.9rem;color:var(--fg);margin-left:8px}
+.rk{width:100%;border-collapse:collapse}.rk td,.rk th{padding:6px;border-bottom:1px solid var(--bd);text-align:left}
+input{width:100%;padding:11px;margin:6px 0;border:2px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+.cert{text-align:center;padding:26px 14px;background:linear-gradient(#fff6d6,#f3d77a);color:#5b0b14;border:6px double #b8860b;outline:4px solid #9b1c1c;outline-offset:-14px;border-radius:4px}
+.cert h2{font-size:1.9rem;color:#9b1c1c}.cert .nm{font-family:"Bricolage Grotesque",Georgia,serif;font-size:1.7rem;font-weight:800;border-bottom:2px solid #b8860b;display:inline-block;padding:0 12px;margin:.4em 0}.cert p{margin:.4em 0}
+.cert .lv{display:inline-block;background:#9b1c1c;color:#fff1c9;font-weight:800;letter-spacing:.08em;padding:4px 16px;border-radius:4px;margin:.2em 0 .6em}
+.pc{position:relative;text-align:center;padding:34px 22px 26px;color:#4a0a12;background:radial-gradient(circle at 50% 0%,#fffaf0,#f6e3a1 70%,#e9c75d);border:10px solid transparent;border-image:linear-gradient(135deg,#8a5a00,#f5d76e 30%,#b8860b 55%,#fff1a8 75%,#8a5a00) 1;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pc::before{content:"";position:absolute;inset:6px;border:2px solid #9b1c1c;pointer-events:none}
+.pc::after{content:"";position:absolute;inset:12px;border:1px solid #b8860b;pointer-events:none}
+.pc .co{position:absolute;color:#9b1c1c;font-style:normal;font-size:1rem}
+.pc .a{top:16px;left:18px}.pc .b{top:16px;right:18px}.pc .c{bottom:16px;left:18px}.pc .d{bottom:16px;right:18px}
+.pc .sl{width:78px;height:78px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:2.1rem;border:4px double #9b1c1c;box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 0 8px rgba(255,255,255,.6)}
+.s0{background:radial-gradient(circle at 30% 30%,#f6c79b,#a0522d 75%)}.s1{background:radial-gradient(circle at 30% 30%,#fff,#9aa5b1 75%)}.s2{background:radial-gradient(circle at 30% 30%,#fff3b0,#c8941a 75%)}.s3{background:radial-gradient(circle at 30% 30%,#fff,#7dd3fc 75%)}.s4{background:radial-gradient(circle at 30% 30%,#ffe27a,#b8860b 75%);box-shadow:0 0 18px #e5b73b,inset 0 0 8px rgba(255,255,255,.6)}
+.pc .tt{font-family:"Playfair Display",Georgia,serif;font-size:2rem;letter-spacing:.22em;color:#9b1c1c;margin:.1em 0 .3em;padding-left:.22em}
+.pc .rb{display:inline-block;background:#9b1c1c;color:#ffe9a3;font-weight:800;letter-spacing:.14em;font-size:.85rem;padding:6px 30px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.pc .it{font-style:italic;color:#7a3a1a;margin:.9em 0 0}
+.pc .nm2{font-family:"Great Vibes","Brush Script MT",cursive;font-size:2.7rem;line-height:1.15;color:#4a0a12;margin:.1em auto .2em;display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:0 18px;border-bottom:2px solid #b8860b}
+.pc .tx{margin:.4em 0 1em}
+.pc .st,.pc .ft{display:flex;justify-content:space-around;gap:8px}
+.pc .st{border-top:1px solid #b8860b;border-bottom:1px solid #b8860b;padding:10px 0;margin-bottom:14px}
+.pc .st b,.pc .ft b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.1rem}
+.pc span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#7a3a1a}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const L=["Oson","Oʻrtacha","Qiyin","Expert"];
+const P={
+excel:{n:"Excel",i:"📊",q:[
+[0,"m","Formula qaysi belgi bilan boshlanadi?",["=","#","@","$"],0],
+[0,"m","Yacheykalar yigʻindisini hisoblovchi funksiya qaysi?",["SUM","ADD","TOTAL","PLUS"],0],
+[1,"m","Nusxalanganda oʻzgarmaydigan mutlaq havola qaysi?",["A1","$A$1","#A1","A1$"],1],
+[1,"m","Eng katta qiymatni topuvchi funksiya qaysi?",["TOP","HIGH","MAX","BIG"],2],
+[2,"m","VLOOKUP ning 4-argumenti FALSE nimani anglatadi?",["Aniq moslik","Taxminiy moslik","Xatoni yashirish","Saralash"],0],
+[2,"m","Maʼlumotni guruhlab xulosa qiluvchi vosita qaysi?",["Pivot Table","Flash Fill","Sparkline","Macro"],0],
+[3,"w","Explain the difference between VLOOKUP and INDEX+MATCH. Why is the latter often preferred?","INDEX+MATCH can look to the left, does not break when columns are inserted and is faster on big data. VLOOKUP needs the lookup column first and uses a fixed column number.","left,column,insert,faster,first"],
+[3,"w","Объясните, как работает функция СУММЕСЛИ, и приведите пример.","СУММЕСЛИ суммирует ячейки, которые удовлетворяют условию: =СУММЕСЛИ(диапазон; условие; диапазон_суммирования).","условие,диапазон,сумм"]]},
+word:{n:"Word",i:"📝",q:[
+[0,"m","Matnni qalin qiluvchi tezkor tugmalar qaysi?",["Ctrl+B","Ctrl+I","Ctrl+U","Ctrl+K"],0],
+[0,"m","Hujjatni saqlash tugmalari qaysi?",["Ctrl+S","Ctrl+P","Ctrl+O","Ctrl+N"],0],
+[1,"m","Sahifa raqamini qaysi yorliqdan qoʻshamiz?",["Insert","Home","View","Review"],0],
+[1,"m","Matnni ikki tomondan tekislash qaysi?",["Justify","Left","Center","Right"],0],
+[2,"m","Avtomatik mundarija uchun nimadan foydalaniladi?",["Sarlavha uslublari (Heading)","Rasm","Jadval","Izoh (Footnote)"],0],
+[2,"m","Mail Merge nima uchun kerak?",["Xatlarni ommaviy shaxsiylashtirish","Rasm tahrirlash","Tarjima qilish","Imlo tekshirish"],0],
+[3,"w","Describe how to give different page numbering to different parts of one document.","Insert section breaks (Next Page), turn off Link to Previous in the header or footer, then set the page number format and start value for each section.","section,link to previous,format"],
+[3,"w","Как работают стили в Word и чем они лучше ручного форматирования?","Стиль хранит набор параметров форматирования. Изменив стиль, обновляются все абзацы; стили нужны для оглавления и единообразия.","стил,оглавлен,единообраз"]]},
+scratch:{n:"Scratch",i:"🐱",q:[
+[0,"w","Scratch’da dastur qaysi blok bilan boshlanadi?","“Yashil bayroq bosilganda” (when green flag clicked) bloki.","bayroq,flag"],
+[0,"w","Sprite (personaj) nima?","Sahnadagi harakatlanuvchi va dastur bilan boshqariladigan obyekt.","obyekt,personaj,sahna"],
+[1,"w","Personajni oldinga yurgizish uchun qaysi blok ishlatiladi?","Motion toifasidagi “move 10 steps” (10 qadam yur) bloki.","move,qadam,motion"],
+[1,"w","Backdrop (fon) nima?","Sahnaning orqa fon rasmi.","fon,sahna,rasm"],
+[2,"w","Oʻzgaruvchi (variable) nima va nima uchun kerak?","Qiymatni saqlovchi nomli xotira; masalan, ball yoki hayot sonini saqlash uchun.","qiymat,saqla,ball"],
+[2,"w","Takrorlash bloklariga misollar keltiring.","repeat, forever, repeat until.","repeat,forever"],
+[3,"w","Explain how broadcast messages let sprites communicate.","One sprite broadcasts a message and other sprites run scripts with “when I receive”, so they can coordinate, for example to start a new level.","broadcast,receive,sprite"],
+[3,"w","Как сделать игру, где счёт растёт при касании объекта?","Создать переменную «счёт» и в цикле forever с условием «касается» увеличивать её на 1.","переменн,касается,сч"]]},
+ppt:{n:"PowerPoint",i:"📽️",q:[
+[0,"m","Slayd koʻrsatuvini boshlash tugmasi qaysi?",["F5","F1","F2","F12"],0],
+[0,"m","Yangi slayd qoʻshish tezkor tugmalari qaysi?",["Ctrl+M","Ctrl+N","Ctrl+S","Ctrl+D"],0],
+[1,"m","Slaydlar orasidagi oʻtish effekti qaysi yorliqda?",["Transitions","Animations","Design","Insert"],0],
+[1,"m","Barcha slaydlarga umumiy dizayn beradigan yorliq qaysi?",["Design","Review","View","File"],0],
+[2,"m","Slide Master nima uchun kerak?",["Barcha slaydlar maketini bir joydan boshqarish","Ovoz yozish","Chop etish","Imlo tekshirish"],0],
+[2,"m","Animation Pane nimani koʻrsatadi?",["Animatsiyalar tartibini","Slaydlar sonini","Izohlarni","Shriftlarni"],0],
+[3,"w","How would you structure a 10-minute presentation? Name the main slide design principles.","About 8-10 slides, one idea per slide, minimal text, strong visuals, a clear opening, key points and a closing call to action, with a consistent master layout.","one idea,visual,minimal,structure"],
+[3,"w","Как использовать режим докладчика и зачем нужны заметки?","Режим докладчика показывает только докладчику заметки, таймер и следующий слайд, а аудитория видит лишь слайд.","заметк,таймер,следующ"]]},
+web:{n:"HTML + CSS",i:"🌐",q:[
+[0,"m","Eng katta sarlavha tegi qaysi?",["<h1>","<head>","<title>","<p>"],0],
+[0,"m","Havola yaratuvchi teg qaysi?",["<a>","<link>","<href>","<url>"],0],
+[1,"m","Matn rangini oʻzgartiruvchi CSS xossasi qaysi?",["color","font-color","text-style","fg"],0],
+[1,"m","Rasm manzilini beruvchi atribut qaysi?",["src","href","alt","link"],0],
+[2,"m","Flexbox’da elementlarni gorizontal markazlash qaysi?",["justify-content: center","align-text: center","float: center","margin: flex"],0],
+[2,"m","CSS’da id selektori belgisi qaysi?",["#",".","*","&"],0],
+[3,"w","Explain the CSS box model and what box-sizing: border-box changes.","The box is content, padding, border and margin. With border-box the declared width and height include padding and border.","content,padding,border,margin"],
+[3,"w","Чем отличаются position: relative, absolute и fixed?","relative смещается от своего места; absolute позиционируется относительно ближайшего позиционированного предка; fixed — относительно окна браузера.","relative,absolute,fixed,предк"]]}
+};
+const M=(l,q,o,c)=>[l,"m",q,o,c],W=(q,a,k)=>[3,"w",q,a,k];
+P.excel.q=[
+M(0,"Excel fayli kengaytmasi qaysi?",[".docx",".xlsx",".pptx",".txt"],1),
+M(0,"Yacheyka manzili qanday yoziladi?",["Qator + ustun harfi","Faqat raqam","Ustun harfi + qator raqami (A1)","Faqat harf"],2),
+M(0,"Formula qaysi belgi bilan boshlanadi?",["#","=","@","&"],1),
+M(0,"Yigʻindini hisoblovchi funksiya qaysi?",["AVG","COUNT","SUM","MAX"],2),
+M(0,"Oʻrtacha qiymatni topuvchi funksiya qaysi?",["AVERAGE","MEDIAN","MID","TOTAL"],0),
+M(0,"Eng kichik qiymatni topuvchi funksiya qaysi?",["LOW","MIN","LEAST","BOTTOM"],1),
+M(0,"Saqlash tezkor tugmalari qaysi?",["Ctrl+P","Ctrl+C","Ctrl+S","Ctrl+Z"],2),
+M(0,"Nusxa olish tezkor tugmalari qaysi?",["Ctrl+V","Ctrl+X","Ctrl+A","Ctrl+C"],3),
+M(0,"Amalni bekor qilish tugmalari qaysi?",["Ctrl+Y","Ctrl+Z","Ctrl+B","Ctrl+D"],1),
+M(0,"Excelda ustunlar nima bilan belgilanadi?",["Raqamlar","Ranglar","Harflar","Belgilar"],2),
+M(0,"Excelda qatorlar nima bilan belgilanadi?",["Raqamlar","Harflar","Ranglar","Belgilar"],0),
+M(0,"Ishchi kitobdagi alohida varaq nima deyiladi?",["Slide","Sheet","Page","Frame"],1),
+M(0,"Matnni qalin qiluvchi tezkor tugmalar qaysi?",["Ctrl+I","Ctrl+U","Ctrl+L","Ctrl+B"],3),
+M(0,"Barcha yacheykalarni belgilash tugmalari qaysi?",["Ctrl+A","Ctrl+E","Ctrl+T","Ctrl+Q"],0),
+M(0,"Yacheykani tahrirlash rejimiga oʻtkazuvchi tugma qaysi?",["F1","F2","F5","F12"],1),
+M(0,"Yacheyka ichida yangi qatorga oʻtish tugmalari qaysi?",["Shift+Enter","Ctrl+Enter","Alt+Enter","Tab"],2),
+M(0,"Ustun kengligini matnga moslashning tez usuli qaysi?",["Delete bosish","Ustun chegarasini ikki marta bosish","Ctrl+K","Escape"],1),
+M(0,"COUNT funksiyasi nimani sanaydi?",["Sonli yacheykalarni","Yigʻindini","Yaxlitlashni","Matn uzunligini"],0),
+M(0,"Diagramma qoʻshish qaysi yorliqda?",["Home","Data","View","Insert"],3),
+M(0,"Yacheyka atrofiga chiziq chizish vositasi qaysi?",["Fill","Borders","Wrap","Merge"],1),
+M(1,"Mutlaq havola qaysi?",["A$1$","$A$1","A1","#A1"],1),
+M(1,"Shartga qarab qiymat qaytaruvchi funksiya qaysi?",["FOR","WHEN","IF","CASE"],2),
+M(1,"Matnlarni birlashtiruvchi funksiya qaysi?",["MERGE","CONCAT","ADDTEXT","LINK"],1),
+M(1,"Sonni yaxlitlovchi funksiya qaysi?",["CUT","SHORT","CLOSE","ROUND"],3),
+M(1,"Shart boʻyicha yacheykalarni sanovchi funksiya qaysi?",["COUNTIF","COUNTIN","NUMIF","COUNTWHEN"],0),
+M(1,"Shart boʻyicha yigʻindi hisoblovchi funksiya qaysi?",["SUMWHEN","ADDIF","SUMIF","TOTALIF"],2),
+M(1,"Ustunni kichikdan kattaga saralash qaysi?",["Filter","Sort A to Z","Group","Freeze"],1),
+M(1,"Sarlavha qatorini qotirib qoʻyish vositasi qaysi?",["Split","Hide","Protect","Freeze Panes"],3),
+M(1,"Matn uzunligini hisoblovchi funksiya qaysi?",["LEN","SIZE","LENGTH","COUNTA"],0),
+M(1,"Bugungi sanani beruvchi funksiya qaysi?",["CURDATE","DATENOW","TODAY","DAY"],2),
+M(1,"Yacheykalarni birlashtirib, matnni markazlash qaysi?",["Wrap Text","Merge & Center","Paste","Format Painter"],1),
+M(1,"Uzun matnni yacheyka ichida qatorlarga boʻlish qaysi?",["Merge","Fill","Orientation","Wrap Text"],3),
+M(1,"Sonni foiz koʻrinishida koʻrsatish qaysi formatda?",["Percentage","Number","Date","Text"],0),
+M(1,"A1 yacheykaga tez oʻtish tugmalari qaysi?",["Ctrl+End","Ctrl+Up","Ctrl+Home","Ctrl+Tab"],2),
+M(1,"Qiymatga qarab yacheykaga rang berish vositasi qaysi?",["Data Validation","Conditional Formatting","Find","Go To"],1),
+M(1,"Takrorlanuvchi qatorlarni oʻchirish vositasi qaysi?",["Clear All","Trim","Delete Sheet","Remove Duplicates"],3),
+M(1,"#DIV/0! xatosi nimani bildiradi?",["Nolga boʻlishni","Havola yoʻqligini","Nom topilmaganini","Qiymat turi notoʻgʻriligini"],0),
+M(1,"Formulani pastga tez nusxalash uchun nima ishlatiladi?",["Ctrl+F","Alt+F4","Toʻldirish markeri (burchakdagi kvadrat)","F7"],2),
+M(1,"A1:A10 yozuvi nimani anglatadi?",["A1 va A10 ni","A1 dan A10 gacha diapazonni","A1 ga 10 ni","A1 minus A10"],1),
+M(1,"IF ichida bir nechta shartni birga tekshirish uchun qaysi funksiya ishlatiladi?",["ALL","ANY","ADD","AND"],3),
+M(2,"VLOOKUP ning 4-argumenti FALSE nimani bildiradi?",["Taxminiy moslik","Aniq moslik","Saralash","Xatoni yashirish"],1),
+M(2,"Pivot Table qaysi yorliqdan qoʻshiladi?",["Review","Formulas","Insert","File"],2),
+M(2,"XLOOKUP asosan nimaning oʻrnini bosadi?",["SUM","IF","COUNT","VLOOKUP/HLOOKUP"],3),
+M(2,"INDEX+MATCH ning VLOOKUP dan afzalligi nima?",["Qidiruv ustuni chapda boʻlishi mumkin","Faqat raqam bilan ishlaydi","Rang beradi","Fayl hajmini kamaytiradi"],0),
+M(2,"SUMIFS da birinchi argument nima?",["Birinchi shart","Yigʻiladigan diapazon","Oxirgi yacheyka","Varaq nomi"],1),
+M(2,"Diapazonga nom berish oynasi qaysi?",["Style","Theme","Name Manager","Macro"],2),
+M(2,"Data Validation nima qiladi?",["Rang beradi","Fayl saqlaydi","Chop etadi","Kiritiladigan qiymatni cheklaydi"],3),
+M(2,"Amallarni yozib olib takrorlash vositasi qaysi?",["Record Macro","Copy Macro","Scan","Paste Macro"],0),
+M(2,"Formulalarni avtomatik hisoblashni oʻchirish qayerda?",["Calculation Options: Manual","Page Layout: Fast","View: Safe","Home: Auto"],0),
+M(2,"$A1 aralash havolada nima qotgan?",["Qator","Ustun","Ikkalasi","Hech nima"],1),
+M(2,"Varaqni tahrirdan himoyalash vositasi qaysi?",["Hide","Lock Row","Protect Sheet","Freeze"],2),
+M(2,"TEXTJOIN funksiyasi nima qiladi?",["Matnni kesadi","Ajratgich bilan matnlarni birlashtiradi","Sanaydi","Saralaydi"],1),
+M(2,"IFERROR nima qiladi?",["Xato boʻlsa muqobil qiymat qaytaradi","Xatoni avtomatik tuzatadi","Xato yaratadi","Formulani oʻchiradi"],0),
+M(2,"Goal Seek nima qiladi?",["Diagramma chizadi","Matn tarjima qiladi","Fayl ulashadi","Kerakli natija uchun kirish qiymatini topadi"],3),
+M(2,"Slicer nima uchun kerak?",["Rasm kesadi","Pivot Table/jadvalni vizual filtrlaydi","Qator oʻchiradi","Ustun qoʻshadi"],1),
+M(2,"SUMPRODUCT nima hisoblaydi?",["Faqat yigʻindi","Matn uzunligi","Massivlar koʻpaytmalarining yigʻindisi","Oʻrtacha"],2),
+M(2,"Excel 2016 da Get & Transform (Power Query) qaysi yorliqda?",["Home","View","Page Layout","Data"],3),
+M(2,"Sparkline nima?",["Yacheyka ichidagi mini grafik","Ovozli eslatma","Rang palitrasi","Funksiya turi"],0),
+M(2,"Ctrl+Shift+Enter nima uchun ishlatiladi?",["Saqlash","Massiv formulasini kiritish","Chop etish","Nusxalash"],1),
+M(2,"Circular reference (aylanma havola) nima?",["Aylana diagramma","Takroriy qiymat","Formula oʻz yacheykasiga murojaat qiladi","Parolli fayl"],2),
+W("What does the IF function do? Give an example.","IF tests a condition and returns one value if it is true and another if it is false, e.g. =IF(A1>=50,1,0).","condition,true,false"),
+W("Explain absolute and relative cell references.","Relative references change when the formula is copied; absolute references ($A$1) stay fixed.","relative,absolute,copied,$"),
+W("What is a Pivot Table used for?","It summarizes and groups large data without formulas by dragging fields into rows, columns and values.","summar,group,rows,values"),
+W("Describe the four arguments of VLOOKUP.","Lookup value, table array, column index number and range lookup (FALSE for an exact match).","lookup value,table,column,exact"),
+W("How does conditional formatting help?","It formats cells automatically by rules, for example highlighting values above a limit.","rule,highlight,format"),
+W("What is the difference between COUNTIF and COUNTIFS?","COUNTIF counts with one condition, COUNTIFS with several conditions at once.","one,several,condition"),
+W("What is Data Validation? Give a use case.","It restricts what can be typed into a cell, e.g. a dropdown list or numbers in a range, to prevent input errors.","restrict,list,error,input"),
+W("How do you remove duplicates, and why?","Data > Remove Duplicates. It keeps only unique rows and keeps the data clean.","remove duplicates,unique,data"),
+W("What is a named range?","A name given to a range of cells so formulas are easier to read and reuse.","name,range,formula"),
+W("Explain what a macro is.","A recorded or coded (VBA) sequence of actions that automates repetitive tasks.","vba,automate,record,repetitive"),
+W("Как работает функция ЕСЛИ?","Она проверяет условие и возвращает одно значение, если оно истинно, и другое, если ложно.","услов,истин,лож"),
+W("Чем отличаются относительные и абсолютные ссылки?","Относительные меняются при копировании, абсолютные ($A$1) остаются неизменными.","относительн,абсолютн,копирован"),
+W("Для чего нужна сводная таблица?","Для быстрого суммирования и группировки больших объёмов данных.","сводн,суммир,группир"),
+W("Как работает функция ВПР?","Ищет значение в первом столбце таблицы и возвращает значение из указанного столбца; ЛОЖЬ в конце означает точное совпадение.","перв,столб,точн"),
+W("Что делает условное форматирование?","Автоматически меняет формат ячеек по правилам, например выделяет значения выше порога.","правил,выдел,формат"),
+W("Чем отличаются СЧЁТ и СЧЁТЕСЛИ?","СЧЁТ считает числовые ячейки, СЧЁТЕСЛИ считает ячейки по условию.","числов,услов"),
+W("Для чего нужна проверка данных?","Ограничивает вводимые значения, например выпадающим списком, чтобы избежать ошибок.","огранич,списк,ошиб"),
+W("Как закрепить строку заголовка?","Вид → Закрепить области → Закрепить верхнюю строку.","вид,закрепить"),
+W("Что такое именованный диапазон?","Имя для диапазона ячеек, которое упрощает формулы.","имя,диапазон,формул"),
+W("Что такое макрос?","Записанная последовательность действий (VBA), которая автоматизирует рутинную работу.","vba,автоматиз,действ")
+];
+P.word.q=[
+M(0,"Word fayli kengaytmasi qaysi?",[".xlsx",".docx",".pptx",".html"],1),
+M(0,"Hujjatni saqlash tezkor tugmalari qaysi?",["Ctrl+P","Ctrl+O","Ctrl+S","Ctrl+N"],2),
+M(0,"Matnni qalin qiluvchi tugmalar qaysi?",["Ctrl+B","Ctrl+I","Ctrl+U","Ctrl+K"],0),
+M(0,"Matnni kursiv qiluvchi tugmalar qaysi?",["Ctrl+B","Ctrl+I","Ctrl+U","Ctrl+K"],1),
+M(0,"Matn tagiga chiziq chizuvchi tugmalar qaysi?",["Ctrl+B","Ctrl+I","Ctrl+L","Ctrl+U"],3),
+M(0,"Nusxani joylashtirish (Paste) tugmalari qaysi?",["Ctrl+V","Ctrl+X","Ctrl+Z","Ctrl+C"],0),
+M(0,"Amalni bekor qilish tugmalari qaysi?",["Ctrl+Y","Ctrl+Z","Ctrl+D","Ctrl+W"],1),
+M(0,"Butun matnni belgilash tugmalari qaysi?",["Ctrl+E","Ctrl+T","Ctrl+A","Ctrl+Q"],2),
+M(0,"Yangi hujjat ochish tugmalari qaysi?",["Ctrl+N","Ctrl+M","Ctrl+H","Ctrl+G"],0),
+M(0,"Chop etish oynasini ochuvchi tugmalar qaysi?",["Ctrl+S","Ctrl+P","Ctrl+R","Ctrl+F"],1),
+M(0,"Matnni markazga tekislovchi tugmalar qaysi?",["Ctrl+L","Ctrl+R","Ctrl+J","Ctrl+E"],3),
+M(0,"Matn yozilayotgan joyni ko‘rsatuvchi miltillovchi chiziq nima deyiladi?",["Kursor","Slayd","Yacheyka","Piksel"],0),
+M(0,"Shrift o‘lchami va turini o‘zgartirish qaysi yorliqda?",["Insert","Home","View","Review"],1),
+M(0,"Rasm qo‘shish qaysi yorliqda?",["Home","Layout","Insert","Review"],2),
+M(0,"Enter tugmasi nima qiladi?",["Yangi abzatsga o‘tkazadi","Matnni o‘chiradi","Faylni saqlaydi","Matnni belgilaydi"],0),
+M(0,"Backspace tugmasi nima qiladi?",["Kursordan keyingi belgini o‘chiradi","Kursordan oldingi belgini o‘chiradi","Yangi qator ochadi","Matnni nusxalaydi"],1),
+M(0,"Sahifaning vertikal (tik) yo‘nalishi qanday nomlanadi?",["Landscape","Margin","Portrait","Indent"],2),
+M(0,"Imlo xatosi odatda qanday belgilanadi?",["Qizil to‘lqinsimon chiziq","Yashil fon","Qalin shrift","Hech qanday"],0),
+M(0,"Jadval qo‘shish qaysi yorliqda?",["Review","View","References","Insert"],3),
+M(0,"Hujjatni boshqa nom bilan saqlash buyrug‘i qaysi?",["Save As","Print","Close","Share"],0),
+M(1,"Matnni ikki tomondan tekislash qaysi?",["Left","Justify","Center","Right"],1),
+M(1,"Qatorlar oralig‘ini o‘zgartirish vositasi qaysi?",["Line Spacing","Margins","Columns","Indent"],0),
+M(1,"Sahifa raqamini qo‘shish qayerda?",["Home","Review","Insert > Page Number","View"],2),
+M(1,"Header va Footer nima?",["Rasm turlari","Jadval turlari","Shrift turlari","Yuqori va pastki kolontitul"],3),
+M(1,"Markerli ro‘yxat vositasi qaysi?",["Bullets","Numbering","Columns","Breaks"],0),
+M(1,"Raqamlangan ro‘yxat vositasi qaysi?",["Bullets","Numbering","Borders","Shading"],1),
+M(1,"Format Painter nima qiladi?",["Rasm chizadi","Matnni tarjima qiladi","Formatni boshqa matnga nusxalaydi","Hujjatni saqlaydi"],2),
+M(1,"Imlo va grammatikani tekshirish tugmasi qaysi?",["F1","F5","F12","F7"],3),
+M(1,"Matn ichidan qidirish tugmalari qaysi?",["Ctrl+F","Ctrl+B","Ctrl+D","Ctrl+G"],0),
+M(1,"Matnni almashtirish (Replace) tugmalari qaysi?",["Ctrl+F","Ctrl+H","Ctrl+R","Ctrl+T"],1),
+M(1,"Sahifa chetlarini (Margins) sozlash qaysi yorliqda?",["Home","Review","Layout","Insert"],2),
+M(1,"Matnni gazeta kabi bir necha ustunga bo‘lish vositasi qaysi?",["Tabs","Breaks","Spacing","Columns"],3),
+M(1,"Gipermurojaat (havola) qo‘shish tugmalari qaysi?",["Ctrl+K","Ctrl+L","Ctrl+M","Ctrl+J"],0),
+M(1,"Jadvaldagi katakchalarni birlashtirish buyrug‘i qaysi?",["Split Cells","Merge Cells","Delete Table","AutoFit"],1),
+M(1,"Yangi sahifani majburan boshlash tugmalari qaysi?",["Shift+Enter","Alt+Enter","Ctrl+Enter","Tab"],2),
+M(1,"Hujjatga izoh (comment) qo‘shish qaysi yorliqda?",["Home","View","Design","Review"],3),
+M(1,"So‘zlar sonini ko‘rsatuvchi vosita qaysi?",["Word Count","Thesaurus","Translate","Proofing"],0),
+M(1,"Hujjatni PDF sifatida saqlash qayerda?",["Insert > Table","File > Save As > PDF","Home > Font","View > Zoom"],1),
+M(1,"Ekrandagi hujjat masshtabini o‘zgartirish qaysi yorliqda?",["Home","Insert","View","Layout"],2),
+M(1,"Rasm atrofida matnni joylashtirish sozlamasi qaysi?",["Crop","Rotate","Border","Wrap Text"],3),
+M(2,"Avtomatik mundarija yaratish uchun nimadan foydalaniladi?",["Sarlavha uslublari (Heading)","Rasm","Jadval","Izoh"],0),
+M(2,"Mail Merge qaysi yorliqda joylashgan?",["Review","Mailings","Design","View"],1),
+M(2,"Section Break (Next Page) nima uchun kerak?",["Matnni o‘chirish","Rasm qo‘shish","Bo‘limlarga ajratib, alohida format berish","Imlo tekshirish"],2),
+M(2,"Track Changes vositasi nima qiladi?",["Matnni tarjima qiladi","Rasmni siqadi","Faylni arxivlaydi","Kiritilgan o‘zgarishlarni qayd etadi"],3),
+M(2,"Style (uslub) nima?",["Saqlangan format sozlamalari to‘plami","Faqat shrift turi","Rasm effekti","Hujjat nomi"],0),
+M(2,"Sahifa ostiga izoh (Footnote) qo‘shish qayerda?",["Home","References","Design","Layout"],1),
+M(2,"Caption (sarlavha yozuv) rasm yoki jadval uchun nima qiladi?",["Rangini o‘zgartiradi","O‘lchamini kichraytiradi","Raqamlangan izoh qo‘shadi","Fonga o‘tkazadi"],2),
+M(2,"Cross-reference nima uchun kerak?",["Matnni o‘chirish","Fonni o‘zgartirish","Fayl hajmini kamaytirish","Hujjatning boshqa joyiga avtomatik havola berish"],3),
+M(2,"Table of Figures nima?",["Rasmlar ro‘yxati (mundarijasi)","Jadval dizayni","Diagramma turi","Shrift to‘plami"],0),
+M(2,"Header/Footerda Link to Previous nima qiladi?",["Rasm qo‘shadi","Oldingi bo‘lim bilan bog‘laydi yoki ajratadi","Matnni o‘chiradi","Sahifani yo‘qotadi"],1),
+M(2,"Ikki hujjatni solishtirish vositasi qaysi?",["Mailings > Merge","View > Zoom","Review > Compare","Insert > Table"],2),
+M(2,"Word da makroslarni yozib olish qayerdan boshlanadi?",["Insert","Design","References","View > Macros"],3),
+M(2,"Bibliography va manbalar bilan ishlash qaysi yorliqda?",["References","Home","Layout","Mailings"],0),
+M(2,"Hujjatni tahrirdan cheklash vositasi qaysi?",["Zoom","Restrict Editing","Format Painter","Thesaurus"],1),
+M(2,"Navigation Pane nimani ko‘rsatadi?",["Faqat rasmlarni","Faqat imlo xatolarini","Sarlavhalar tuzilmasini va qidiruvni","Faqat izohlarni"],2),
+M(2,"Design yorlig‘idagi Themes nima beradi?",["Imlo lug‘ati","Jadval formulasi","Matn tarjimasi","Hujjatga umumiy rang va shrift dizayni"],3),
+M(2,"Maydon (Field) qiymatlarini yangilash tugmasi qaysi?",["F9","F3","F4","F6"],0),
+M(2,"Alfavit ko‘rsatkich (Index) yaratishda birinchi nima qilinadi?",["Rasm qo‘shiladi","Atamalar Mark Entry bilan belgilanadi","Jadval o‘chiriladi","Fayl yopiladi"],1),
+M(2,"SmartArt nima uchun ishlatiladi?",["Imlo tekshirish","Matnni shifrlash","Chizma va sxemalar yaratish","Fayl ulashish"],2),
+M(2,"Keep with Next sozlamasi nima qiladi?",["Abzatsni o‘chiradi","Rasmni kichraytiradi","Sahifani raqamlaydi","Abzatsni keyingisi bilan bir sahifada saqlaydi"],3),
+W("What are styles in Word and why use them?","Styles are saved sets of formatting. Changing a style updates all matching paragraphs and enables an automatic table of contents.","style,format,update,contents"),
+W("How do you create an automatic table of contents?","Apply Heading styles to titles, then use References > Table of Contents.","heading,references,contents"),
+W("What is Mail Merge?","It combines a template with a data source to create personalized documents such as letters.","template,data,personal"),
+W("Explain section breaks and give one use.","They divide a document into sections with separate layout, e.g. different orientation or page numbering.","section,layout,page number,orientation"),
+W("How does Track Changes work?","It records edits and comments, and reviewers can accept or reject each change.","accept,reject,edit"),
+W("How can you set different page numbering in one document?","Insert Next Page section breaks, turn off Link to Previous in the footer, then set the page number format for each section.","section break,link to previous,format"),
+W("What is the difference between Save and Save As?","Save overwrites the current file; Save As creates a new copy with another name, location or format.","overwrite,new,name,format"),
+W("What are a header and a footer?","Areas at the top and bottom of each page for repeated content such as page numbers, titles or dates.","top,bottom,page number,repeat"),
+W("How do you insert a figure caption and a cross-reference to it?","Use References > Insert Caption, then Insert Cross-reference to link the figure number in the text.","caption,cross-reference,figure"),
+W("How can you protect a document from editing?","Use Review > Restrict Editing or File > Protect Document with a password.","restrict,password,protect"),
+W("Что такое стили в Word?","Наборы параметров форматирования. Изменение стиля обновляет все абзацы и помогает создать оглавление.","стил,формат,оглавлен"),
+W("Как создать автоматическое оглавление?","Применить стили заголовков, затем Ссылки → Оглавление.","заголов,ссылки,оглавлен"),
+W("Что такое слияние (рассылки) в Word?","Объединение шаблона с источником данных для создания персонализированных документов.","шаблон,данн,персонал"),
+W("Для чего нужны разрывы разделов?","Они делят документ на разделы с разным форматом: ориентация, нумерация страниц.","раздел,ориентац,нумерац"),
+W("Как работает режим исправлений?","Он записывает правки, а рецензент может принять или отклонить каждую.","принять,отклонить,правк"),
+W("Как сделать разную нумерацию страниц в одном документе?","Вставить разрывы разделов, отключить связь с предыдущим разделом в колонтитуле и задать формат номера для каждого раздела.","разрыв,предыдущ,формат"),
+W("Чем «Сохранить» отличается от «Сохранить как»?","Сохранить перезаписывает файл, а Сохранить как создаёт копию с другим именем, местом или форматом.","перезапис,копи,имен"),
+W("Что такое колонтитулы?","Области вверху и внизу страницы для повторяющихся данных: номеров, названий.","верх,низ,номер,повтор"),
+W("Как вставить сноску?","Ссылки → Вставить сноску; текст сноски появляется внизу страницы.","ссылки,сноск,внизу"),
+W("Как защитить документ паролем?","Файл → Сведения → Защитить документ → Зашифровать с использованием пароля.","файл,защитить,пароль")
+];
+const X=(l,q,a,k)=>[l,"w",q,a,k];
+P.scratch.q=[
+X(0,"Scratch nima?","Bolalar uchun vizual dasturlash muhiti: bloklarni birlashtirib dastur tuziladi.","blok,dastur,vizual"),
+X(0,"Scratch ni qaysi tashkilot yaratgan?","MIT Media Lab.","mit"),
+X(0,"Sprite nima?","Sahnadagi personaj yoki obyekt, uni dastur bilan boshqaramiz.","obyekt,personaj"),
+X(0,"Stage (sahna) nima?","Sprite lar harakatlanadigan va koʻrinadigan maydon.","sprite,maydon,sahna"),
+X(0,"Dastur odatda qaysi blok bilan boshlanadi?","When green flag clicked (yashil bayroq bosilganda) bloki bilan.","bayroq,flag"),
+X(0,"Dasturni toʻxtatish tugmasi qanday?","Qizil stop (toʻxtatish) tugmasi.","qizil,stop"),
+X(0,"Bloklar nega turli ranglarda?","Har bir toifa oʻz rangiga ega: Motion, Looks, Sound, Events va boshqalar.","rang,toifa"),
+X(0,"Blokni skriptga qanday qoʻshamiz?","Blokni palitradan skript maydoniga sudrab olib oʻtamiz (drag and drop).","sudra,drag,skript"),
+X(0,"Move 10 steps bloki nima qiladi?","Sprite ni oldinga 10 qadam siljitadi.","oldinga,qadam,siljit"),
+X(0,"Turn 15 degrees bloki nima qiladi?","Sprite ni 15 gradusga buradi.","gradus,burad,buri"),
+X(0,"Say Hello bloki nima qiladi?","Sprite yonida gapirish pufagi bilan matn koʻrsatadi.","gapir,pufak,matn"),
+X(0,"Costume nima?","Sprite ning tashqi koʻrinishi (kostyumi).","kostyum,koʻrinish,korinish"),
+X(0,"Backdrop nima?","Sahnaning fon rasmi.","fon,sahna"),
+X(0,"Wait 1 seconds bloki nima qiladi?","Dasturni 1 soniya kutdiradi.","kut,soniya"),
+X(0,"Loyihani qanday saqlaymiz?","File menyusidan Save now yoki Save to your computer orqali.","file,save,saqla"),
+X(0,"Sprite ni qanday oʻchiramiz?","Sprite ustiga oʻng tugma bosib delete tanlanadi yoki axlat belgisi bosiladi.","delete,oʻchir,ochir,axlat"),
+X(0,"Start Sound / Play Sound bloki nima qiladi?","Tanlangan ovozni ijro etadi.","ovoz,ijro"),
+X(0,"Ovoz qoʻshish uchun qaysi yorliq ishlatiladi?","Sounds yorligʻi.","sounds,ovoz"),
+X(0,"Kostyumlarni tahrirlash qaysi yorliqda?","Costumes yorligʻida.","costumes,kostyum"),
+X(0,"Go to x y bloki nima qiladi?","Sprite ni sahnadagi berilgan koordinatalarga koʻchiradi.","koordinat,x,y"),
+X(1,"Forever bloki nima qiladi?","Ichidagi bloklarni cheksiz takrorlaydi.","cheksiz,takror,forever"),
+X(1,"Repeat 10 bloki nima qiladi?","Ichidagi bloklarni 10 marta takrorlaydi.","10,marta,takror"),
+X(1,"If then bloki nima qiladi?","Shart rost boʻlsa, ichidagi bloklarni bajaradi.","shart,rost"),
+X(1,"If then else bloki nima qiladi?","Shart rost boʻlsa bir bloklarni, aks holda boshqa bloklarni bajaradi.","shart,aks,else"),
+X(1,"Tugma bosilganda skriptni qanday ishga tushiramiz?","When space key pressed (when key pressed) bloki bilan.","key,tugma"),
+X(1,"Sprite ustiga bosilganda ishlashi uchun qaysi blok kerak?","When this sprite clicked bloki.","clicked,sprite,bos"),
+X(1,"Oʻzgaruvchi (variable) nima?","Qiymatni saqlovchi nomlangan xotira, masalan ball.","qiymat,saqla"),
+X(1,"Oʻzgaruvchi qanday yaratiladi?","Variables toifasida Make a Variable tugmasi bosilib nom beriladi.","variables,make,nom"),
+X(1,"Change score by 1 bloki nima qiladi?","Score oʻzgaruvchisi qiymatini 1 ga oshiradi.","oshir,qiymat,score"),
+X(1,"Touching bloki nima uchun kerak?","Sprite boshqa sprite ga, chetga yoki rangga tegib turganini tekshiradi.","tegib,tekshir,touching"),
+X(1,"Looks toifasi nimalarni boshqaradi?","Sprite koʻrinishini: kostyum, oʻlcham, koʻrsatish va yashirish.","kostyum,olcham,korinish,yashir"),
+X(1,"Show va Hide bloklari nima qiladi?","Sprite ni koʻrsatadi va yashiradi.","korsat,yashir,show,hide"),
+X(1,"Next costume bloki nima uchun ishlatiladi?","Keyingi kostyumga oʻtib, animatsiya hosil qilish uchun.","kostyum,animatsiya,keyingi"),
+X(1,"Set size to 100% bloki nima qiladi?","Sprite oʻlchamini 100 foizga qoʻyadi.","olcham,foiz,size"),
+X(1,"Operators toifasida qanday bloklar bor?","Matematik va mantiqiy amallar: qoʻshish, ayirish, taqqoslash, tasodifiy son.","amal,tasodif,taqqos"),
+X(1,"Pick random 1 to 10 nima qiladi?","1 dan 10 gacha tasodifiy son beradi.","tasodif,random"),
+X(1,"And, or, not bloklari nima uchun kerak?","Bir nechta shartni birga tekshirish uchun mantiqiy operatorlar.","shart,mantiq"),
+X(1,"Glide bloki nima qiladi?","Sprite ni belgilangan vaqt ichida nuqtaga silliq siljitadi.","silliq,vaqt,glide"),
+X(1,"If on edge, bounce bloki nima qiladi?","Sprite chetga yetganda qaytib yoʻnalishini oʻzgartiradi.","chet,qayt,bounce"),
+X(1,"Rotation style nima?","Sprite aylanish usuli: all around, left-right yoki donʼt rotate.","aylan,left,rotat"),
+X(2,"Broadcast bloki nima qiladi?","Xabar yuboradi, boshqa sprite lar When I receive bilan uni qabul qilib ishlaydi.","xabar,broadcast,receive"),
+X(2,"Clone nima?","Create clone of myself bilan sprite ning nusxasi yaratiladi.","clone,nusxa"),
+X(2,"My Blocks nima uchun kerak?","Oʻz blokingizni yaratib, takrorlanadigan kodni bitta blokka jamlash uchun.","blok,takror,jamla"),
+X(2,"List (roʻyxat) nima?","Bir nechta qiymatni tartib bilan saqlaydi.","qiymat,tartib,list"),
+X(2,"For all sprites va For this sprite only farqi nima?","Birinchisini barcha sprite lar koʻradi, ikkinchisi faqat bitta sprite ga tegishli.","barcha,bitta,faqat"),
+X(2,"Timer nimani beradi?","Dastur ishga tushganidan beri oʻtgan vaqtni soniyalarda beradi.","vaqt,soniya,timer"),
+X(2,"Go to front layer nima qiladi?","Sprite ni boshqa sprite lar oldiga chiqaradi.","front,old,layer"),
+X(2,"Pen kengaytmasi nima uchun kerak?","Sprite harakatlanganda iz chizadi, shakllar va rasmlar chizish uchun.","pen,chiz,iz"),
+X(2,"Oʻyinda tortishish kuchini qanday sodda yasaymiz?","Vertikal tezlik oʻzgaruvchisi olinadi, har siklda y ga qoʻshiladi va tezlik kamaytiriladi.","tezlik,ozgaruvchi,y"),
+X(2,"Scratch sahnasida koordinatalar qanday?","Markaz (0,0), x gorizontal, y vertikal oʻq.","markaz,x,y"),
+X(2,"Ask and wait bloki qanday ishlaydi?","Foydalanuvchidan savol soʻraydi va javobni answer ga yozadi.","ask,answer,javob"),
+X(2,"Join bloki nima qiladi?","Ikkita matnni birlashtiradi.","birlash,join,matn"),
+X(2,"Oʻyinni tugatish (game over) qanday qilinadi?","Hayot 0 boʻlsa if bilan stop all bloki ishlatiladi.","stop,hayot,if"),
+X(2,"Dasturdagi xatoni qanday topamiz?","Bloklarni alohida bosib sinaymiz, oʻzgaruvchi qiymatlarini kuzatamiz, kodni kichik qismlarga boʻlamiz.","sina,kuzat,qism"),
+X(2,"Remix nima?","Boshqa loyihaning nusxasini olib, uni oʻzgartirish.","remix,nusxa"),
+X(2,"Video Sensing kengaytmasi nima qiladi?","Kamera orqali harakatni aniqlaydi.","kamera,harakat,video"),
+X(2,"Text to Speech kengaytmasi nima qiladi?","Matnni ovoz chiqarib oʻqiydi.","matn,ovoz,oʻqi,oqi"),
+X(2,"Sprite lar oʻrtasida maʼlumot qanday almashiladi?","Broadcast xabarlari yoki global (for all sprites) oʻzgaruvchilar orqali.","broadcast,global"),
+X(2,"Obyektni tasodifiy joyda paydo qilish usuli qanday?","Go to random position bloki yoki x va y uchun pick random.","random,position,tasodif"),
+X(2,"Bir nechta skript bir vaqtda ishlaydimi?","Ha, skriptlar parallel (bir vaqtda) bajariladi.","parallel,vaqt,ha"),
+X(3,"Explain how broadcast messages let sprites communicate.","One sprite broadcasts a message and other sprites run scripts with When I receive, so they can coordinate, for example to start a new level.","broadcast,receive,sprite"),
+X(3,"What is the difference between local and global variables in Scratch?","A global variable (for all sprites) is shared by every sprite; a local one (for this sprite only) belongs to a single sprite.","all sprites,this sprite,local,global"),
+X(3,"How do clones work and why use them?","A sprite creates copies of itself that run their own scripts (When I start as a clone); useful for bullets or enemies.","clone,copy,bullet,enemy"),
+X(3,"How do you create a custom block and what is its benefit?","Use Make a Block in My Blocks and add inputs; it reuses code and keeps scripts tidy.","make a block,reuse,input,tidy"),
+X(3,"How would you make a character jump with gravity?","Use a velocity variable: set it positive when jumping, in a loop change y by velocity and decrease velocity by 1, stop on the ground.","velocity,y,gravity,loop"),
+X(3,"How do you detect collisions?","Use the touching block (sprite, edge or color) inside an if condition.","touching,if,collision,color"),
+X(3,"Explain the difference between repeat, repeat until and forever.","Repeat runs a fixed number of times, repeat until loops until a condition becomes true, forever never stops.","fixed,condition,forever"),
+X(3,"How do lists work? Give an example.","A list stores many items in order, e.g. high scores; you can add, delete and read an item of the list.","list,items,add,item"),
+X(3,"How do you build a countdown timer?","Make a variable time, set it to a start value, repeat until it is 0: wait 1 second and change time by -1.","variable,wait,change,0"),
+X(3,"What is the Pen extension and how can it draw a square?","Pen leaves a trail: pen down, then repeat 4 times move 100 steps and turn 90 degrees.","pen down,repeat,move,turn"),
+X(3,"Как работает отправка сообщения (broadcast) между спрайтами?","Один спрайт отправляет сообщение, другие получают его блоком «Когда я получу» и запускают скрипт.","сообщен,получ,спрайт"),
+X(3,"В чём разница между глобальной и локальной переменной?","«Для всех спрайтов» общая для всех, «для этого спрайта» принадлежит только одному спрайту.","всех,этого,спрайт"),
+X(3,"Что такое клоны в Scratch?","Копии спрайта со своими скриптами («когда я начинаю как клон»); нужны для пуль и врагов.","клон,копи,пул,враг"),
+X(3,"Как создать свой блок?","Мои блоки → Создать блок, добавить параметры; код переиспользуется.","создать блок,переиспольз,параметр"),
+X(3,"Как сделать прыжок с гравитацией?","Переменная «скорость»: при прыжке положительная, в цикле менять y на скорость и уменьшать её на 1.","скорост,цикл,y"),
+X(3,"Как определить столкновение объектов?","Блок «касается» в условии «если».","касается,если,услов"),
+X(3,"Чем отличаются «повторить», «повторять пока не» и «всегда»?","«Повторить» — заданное число раз, «повторять пока не» — до выполнения условия, «всегда» — бесконечно.","раз,услов,бесконеч"),
+X(3,"Что такое списки в Scratch?","Список хранит много значений по порядку, например рекорды: добавить, удалить, элемент.","список,значен,добавить"),
+X(3,"Как сделать счёт очков в игре?","Создать переменную «счёт», обнулить её в начале и увеличивать на 1 при касании объекта.","переменн,обнул,увелич,каса"),
+X(3,"Как нарисовать квадрат с помощью пера (Pen)?","Опустить перо, повторить 4 раза: идти 100 шагов, повернуть на 90 градусов.","перо,повторить,90,шаг")
+];
+P.web.q=[
+M(0,"HTML nima?",["Dasturlash tili","Belgilash tili (markup)","Maʼlumotlar bazasi","Operatsion tizim"],1),
+M(0,"CSS nima uchun ishlatiladi?",["Server yozish","Baza yuritish","Veb sahifani bezash (stil berish)","Tarjima qilish"],2),
+M(0,"Eng katta sarlavha tegi qaysi?",["<h1>","<head>","<title>","<p>"],0),
+M(0,"Abzats tegi qaysi?",["<a>","<p>","<br>","<li>"],1),
+M(0,"Havola yaratuvchi teg qaysi?",["<link>","<href>","<a>","<url>"],2),
+M(0,"Rasm qoʻshuvchi teg qaysi?",["<picture1>","<image1>","<src>","<img>"],3),
+M(0,"Markerli roʻyxat tegi qaysi?",["<ul>","<ol>","<li>","<dl>"],0),
+M(0,"Raqamlangan roʻyxat tegi qaysi?",["<ul>","<ol>","<li>","<dl>"],1),
+M(0,"Roʻyxat elementi tegi qaysi?",["<ul>","<ol>","<li>","<td>"],2),
+M(0,"Yangi qatorga oʻtish tegi qaysi?",["<nl>","<enter>","<line>","<br>"],3),
+M(0,"Brauzer yorligʻida sahifa nomini koʻrsatuvchi teg qaysi?",["<title>","<h1>","<name>","<head>"],0),
+M(0,"HTML fayl kengaytmasi qaysi?",[".txt",".html",".css",".doc"],1),
+M(0,"Matn rangini beruvchi CSS xossasi qaysi?",["text-style","font-color","color","fg"],2),
+M(0,"Fon rangini beruvchi CSS xossasi qaysi?",["bg","color-back","paint","background-color"],3),
+M(0,"Shrift oʻlchamini beruvchi CSS xossasi qaysi?",["font-size","text-size","font-height","size"],0),
+M(0,"CSS da izoh qanday yoziladi?",["// izoh","/* izoh */","<!-- izoh -->","# izoh"],1),
+M(0,"Rasm manzilini beruvchi atribut qaysi?",["href","alt","src","link"],2),
+M(0,"Havola manzilini beruvchi atribut qaysi?",["src","alt","url","href"],3),
+M(0,"Jadval yaratuvchi teg qaysi?",["<table>","<grid>","<tab>","<cell>"],0),
+M(0,"Sahifaning koʻrinadigan asosiy qismi qaysi tegda?",["<head>","<body>","<meta>","<html>"],1),
+M(1,"Sinf (class) selektori qaysi belgi bilan boshlanadi?",["#","*",".","&"],2),
+M(1,"id selektori qaysi belgi bilan boshlanadi?",[".","#","*","@"],1),
+M(1,"CSS fayli HTML ga qaysi teg bilan ulanadi?",["<script>","<img>","<br>","<link>"],3),
+M(1,"Margin va padding farqi nima?",["Margin tashqi, padding ichki masofa","Margin ichki, padding tashqi masofa","Bir xil","Ikkalasi rang"],0),
+M(1,"border xossasi nima qiladi?",["Rang beradi","Chegara chizadi","Matn yozadi","Rasm qoʻshadi"],1),
+M(1,"Matnni tekislash CSS xossasi qaysi?",["align","text-place","text-align","font-align"],2),
+M(1,"<div> nima?",["Rasm","Havola","Jadval","Umumiy blok konteyner"],3),
+M(1,"<span> nima?",["Qatorli (inline) konteyner","Blok konteyner","Jadval","Rasm"],0),
+M(1,"class atributi nima uchun kerak?",["Rasm yuklash","Bir nechta elementga umumiy stil berish","Sahifani saqlash","Havola yaratish"],1),
+M(1,"display: none nima qiladi?",["Elementni qalin qiladi","Elementni kattalashtiradi","Elementni yashiradi","Elementni oʻchiradi va saqlaydi"],2),
+M(1,":hover nima qachon ishlaydi?",["Sahifa yuklanganda","Bosilganda","Yopilganda","Kursor ustiga kelganda"],3),
+M(1,"width: 50% nimani bildiradi?",["Ota element kengligining yarmi","50 piksel","Ekranning 50 sm","Balandlik 50"],0),
+M(1,"font-weight: bold nima qiladi?",["Kursiv","Qalin","Tagiga chiziq","Kichik"],1),
+M(1,"<input> tegi nima uchun kerak?",["Rasm uchun","Jadval uchun","Foydalanuvchi maʼlumot kiritishi uchun","Sarlavha uchun"],2),
+M(1,"<form> tegi nima uchun kerak?",["Rasm joylash","Stil berish","Roʻyxat tuzish","Maʼlumot yuborish shakli"],3),
+M(1,"alt atributi nima uchun kerak?",["Rasm yuklanmasa yoki koʻrish qiyin boʻlsa matn koʻrsatish uchun","Rasm oʻlchami uchun","Rang uchun","Havola uchun"],0),
+M(1,"<meta charset=UTF-8> nimani belgilaydi?",["Sahifa rangini","Belgilar kodirovkasini","Shrift turini","Sahifa nomini"],1),
+M(1,"<!DOCTYPE html> nimani bildiradi?",["Rasm turi","CSS turi","Hujjat HTML5 ekanini","Server turi"],2),
+M(1,"text-decoration: none havolaga nima qiladi?",["Qalin qiladi","Rang beradi","Yashiradi","Tagidagi chiziqni olib tashlaydi"],3),
+M(1,"list-style: none nima qiladi?",["Roʻyxat markerlarini olib tashlaydi","Roʻyxatni oʻchiradi","Roʻyxatni qalin qiladi","Roʻyxatni tartiblaydi"],0),
+M(2,"Flexboxda elementlarni gorizontal markazlash uchun nima ishlatiladi?",["align-text: center","justify-content: center","float: center","margin: flex"],1),
+M(2,"Flexbox yoʻnalishini belgilovchi xossa qaysi?",["flex-way","flex-line","flex-direction","flex-turn"],2),
+M(2,"CSS Grid da ikki teng ustun qanday beriladi?",["columns: 2","grid-cols: 2","grid-width: 2","grid-template-columns: 1fr 1fr"],3),
+M(2,"box-sizing: border-box nimani anglatadi?",["Padding va border width ichiga kiradi","Chegara yoʻq","Faqat margin hisoblanadi","Element yashirinadi"],0),
+M(2,"position: absolute element nimaga nisbatan joylashadi?",["Oynaga","Eng yaqin joylashtirilgan ota elementga","Qoʻshni elementga","Sahifa tagiga"],1),
+M(2,"position: fixed element nimaga nisbatan qotadi?",["Ota elementga","Oldingi elementga","Brauzer oynasiga","Rasmga"],2),
+M(2,"z-index nima uchun kerak?",["Rang uchun","Shrift uchun","Kenglik uchun","Elementlar qatlam tartibi uchun"],3),
+M(2,"Media query nima uchun ishlatiladi?",["Ekran oʻlchamiga qarab stil berish (responsive)","Video qoʻshish","Ovoz yozish","Server soʻrovi"],0),
+M(2,"rem birligi nimaga nisbatan hisoblanadi?",["Ota element kengligiga","Ildiz (html) shrift oʻlchamiga","Ekran balandligiga","Rasm oʻlchamiga"],1),
+M(2,"CSS specificity (ustuvorlik) tartibi qaysi?",["teg > class > id","class > teg > id","id > class > teg","hammasi teng"],2),
+M(2,"!important nima qiladi?",["Qoidani oʻchiradi","Izoh qoʻshadi","Xato beradi","Qoidaga eng yuqori ustuvorlik beradi"],3),
+M(2,"Qaysi biri semantik teg?",["<article>","<div>","<span>","<b>"],0),
+M(2,"::before pseudo-elementi nima qiladi?",["Elementni oʻchiradi","Element oldidan kontent qoʻshadi","Element ustiga rasm qoʻyadi","Elementni yashiradi"],1),
+M(2,"transition xossasi nima qiladi?",["Rang beradi","Matn yozadi","Oʻzgarishlarni silliq qiladi","Elementni oʻchiradi"],2),
+M(2,"@keyframes nima uchun kerak?",["Rasm uchun","Jadval uchun","Shrift uchun","Animatsiya bosqichlarini belgilash uchun"],3),
+M(2,"opacity: 0.5 nima qiladi?",["Elementni yarim shaffof qiladi","Yarmini oʻchiradi","Yarmiga kichraytiradi","Qalin qiladi"],0),
+M(2,"overflow: hidden nima qiladi?",["Elementni yashiradi","Sigʻmay qolgan qismni yashiradi","Elementni oʻchiradi","Scroll qoʻshadi"],1),
+M(2,"viewport meta tegi nima uchun kerak?",["Rang uchun","Rasm uchun","Mobil qurilmada sahifa kengligini toʻgʻri sozlash uchun","Server uchun"],2),
+M(2,"float xossasi nima qiladi?",["Elementni yashiradi","Elementni aylantiradi","Rang beradi","Elementni chapga yoki oʻngga surib, matn oʻratadi"],3),
+M(2,"CSS oʻzgaruvchisi qanday eʼlon qilinadi va ishlatiladi?",["--color va var(--color)","$color va $color","@color va @color","let color"],0),
+W("Explain the CSS box model and what box-sizing: border-box changes.","The box is content, padding, border and margin. With border-box the declared width and height include padding and border.","content,padding,border,margin"),
+W("What is the difference between block and inline elements?","Block elements start on a new line and take the full width; inline elements flow within text and take only the width they need.","new line,width,inline,block"),
+W("What is semantic HTML and why use it?","Tags such as header, nav and article describe meaning; this helps accessibility, SEO and readability.","meaning,accessib,seo"),
+W("How do you centre an element with Flexbox?","Set display: flex on the parent, then justify-content: center and align-items: center.","display,justify-content,align-items"),
+W("Explain CSS specificity.","It decides which rule wins: inline styles beat id, id beats class, class beats tag; with equal specificity the later rule wins.","id,class,tag,later"),
+W("What is responsive design and how do media queries help?","The layout adapts to the screen size using flexible units and @media rules.","screen,media,flexible"),
+W("What is the difference between position relative, absolute and fixed?","Relative shifts from its normal place; absolute is placed relative to the nearest positioned ancestor; fixed is placed relative to the browser window.","relative,absolute,fixed,ancestor"),
+W("What is the purpose of the alt attribute?","It describes an image for screen readers, shows if the image fails to load and helps SEO.","screen reader,describe,fails,accessib"),
+W("How do you link an external CSS file?","Use a link tag with rel stylesheet and href inside the head.","link,head,href,stylesheet"),
+W("What is the difference between CSS Grid and Flexbox?","Grid is two-dimensional (rows and columns); Flexbox is one-dimensional (a row or a column).","two,one,rows,columns"),
+W("Что такое блочная модель CSS?","Содержимое, внутренний отступ (padding), рамка (border) и внешний отступ (margin).","padding,border,margin"),
+W("Чем отличаются block и inline элементы?","Блочные занимают всю ширину и начинаются с новой строки, строчные занимают только нужную ширину в потоке текста.","строк,ширин,блочн"),
+W("Что такое семантическая вёрстка?","Теги header, nav, article передают смысл; это полезно для доступности и SEO.","смысл,доступн,seo"),
+W("Как центрировать элемент с помощью Flexbox?","display: flex у родителя, затем justify-content: center и align-items: center.","display,justify,align"),
+W("Что такое специфичность в CSS?","Приоритет правил: inline > id > класс > тег; при равенстве побеждает последнее правило.","id,класс,тег,последн"),
+W("Что такое адаптивная вёрстка?","Макет подстраивается под экран с помощью гибких единиц и правил @media.","экран,media,гибк"),
+W("Чем отличаются position: relative, absolute и fixed?","Relative смещается от своего места; absolute позиционируется относительно ближайшего позиционированного предка; fixed — относительно окна браузера.","relative,absolute,fixed,предк"),
+W("Зачем нужен атрибут alt?","Он описывает изображение для скринридеров и показывается, если картинка не загрузилась.","описыв,скринридер,загруз"),
+W("Как подключить внешний файл CSS?","Тегом link с rel=stylesheet и href внутри head.","link,head,href"),
+W("Чем CSS Grid отличается от Flexbox?","Grid двумерный (строки и столбцы), Flexbox одномерный.","двумерн,одномерн,строк")
+];
+P.ppt.q=[
+M(0,"PowerPoint fayli kengaytmasi qaysi?",[".docx",".xlsx",".pptx",".txt"],2),
+M(0,"Slayd nima?",["Taqdimotning bitta sahifasi","Jadval","Rasm turi","Shrift"],0),
+M(0,"Yangi slayd qoʻshish tezkor tugmalari qaysi?",["Ctrl+N","Ctrl+M","Ctrl+D","Ctrl+S"],1),
+M(0,"Slayd koʻrsatuvini boshidan boshlash tugmasi qaysi?",["F1","F2","F5","F12"],2),
+M(0,"Slayd koʻrsatuvidan chiqish tugmasi qaysi?",["Esc","Tab","Alt","Ctrl"],0),
+M(0,"Slaydga matn qoʻshish uchun qaysi vosita ishlatiladi?",["Table","Text Box","Chart","Video"],1),
+M(0,"Rasm qoʻshish qaysi yorliqda?",["Home","Review","View","Insert"],3),
+M(0,"Taqdimotni saqlash tugmalari qaysi?",["Ctrl+S","Ctrl+P","Ctrl+W","Ctrl+Q"],0),
+M(0,"Matnni qalin qiluvchi tugmalar qaysi?",["Ctrl+I","Ctrl+B","Ctrl+U","Ctrl+E"],1),
+M(0,"Slayd koʻrsatuvida keyingi slaydga qanday oʻtiladi?",["Esc bosib","F1 bosib","Enter yoki oʻng strelka bilan","Delete bosib"],2),
+M(0,"Tanlangan slaydni oʻchirish uchun qaysi tugma bosiladi?",["Insert","Home","Tab","Delete"],3),
+M(0,"Slaydning nusxasini yaratish buyrugʻi qaysi?",["Duplicate Slide","Hide Slide","Reset","Section"],0),
+M(0,"Shrift turi va oʻlchamini oʻzgartirish qaysi yorliqda?",["Insert","Home","Design","View"],1),
+M(0,"Slayd fonini oʻzgartirish qayerda?",["Insert > Table","Home > Paste","Design > Format Background","View > Zoom"],2),
+M(0,"Yangi taqdimot ochish tugmalari qaysi?",["Ctrl+O","Ctrl+P","Ctrl+G","Ctrl+N"],3),
+M(0,"Mavjud faylni ochish tugmalari qaysi?",["Ctrl+O","Ctrl+N","Ctrl+S","Ctrl+L"],0),
+M(0,"Slaydga shakl (toʻrtburchak, strelka) qoʻshish qayerda?",["Review","Insert > Shapes","View","File"],1),
+M(0,"Slaydga jadval qoʻshish qayerda?",["Home","Design","Insert > Table","Review"],2),
+M(0,"Title Slide nima?",["Oxirgi slayd","Jadval slaydi","Rasm slaydi","Taqdimotning sarlavha (birinchi) slaydi"],3),
+M(0,"Slaydlar tartibini oʻzgartirish qanday amalga oshiriladi?",["Slaydni sudrab boshqa joyga qoʻyish","Faylni qayta nomlash","Ctrl+Z bosish","Rangni oʻzgartirish"],0),
+M(1,"Transition nima?",["Obyekt animatsiyasi","Slaydlar orasidagi oʻtish effekti","Shrift turi","Rasm filtri"],1),
+M(1,"Animation nima?",["Fon rangi","Fayl turi","Slayd ichidagi obyektlarga harakat effekti","Chop etish sozlamasi"],2),
+M(1,"Design yorligʻida Themes nima beradi?",["Imlo tekshirish","Tovush","Video","Tayyor dizayn mavzusi (rang, shrift, fon)"],3),
+M(1,"Layout nima?",["Slayd maketi (joylashuv sxemasi)","Fayl nomi","Animatsiya","Tovush"],0),
+M(1,"Slide Sorter koʻrinishi nimani koʻrsatadi?",["Faqat matnni","Barcha slaydlarni kichik toʻr koʻrinishida","Faqat izohlarni","Faqat rasmlarni"],1),
+M(1,"Notes (izohlar) nima uchun kerak?",["Rang berish","Slayd oʻchirish","Taqdimotchi uchun eslatmalar yozish","Rasm kesish"],2),
+M(1,"Gipermurojaat qoʻshish tugmalari qaysi?",["Ctrl+L","Ctrl+J","Ctrl+H","Ctrl+K"],3),
+M(1,"Slaydga video qoʻshish qayerda?",["Insert > Video","Home > Font","Design > Variants","Review > Spelling"],0),
+M(1,"Slaydga audio qoʻshish qayerda?",["Home > Font","Insert > Audio","View > Ruler","File > Info"],1),
+M(1,"SmartArt nima uchun ishlatiladi?",["Imlo uchun","Chop etish uchun","Sxema va diagrammalar yaratish uchun","Fayl ulashish uchun"],2),
+M(1,"Diagramma (grafik) qoʻshish qayerda?",["Review","View","Design","Insert > Chart"],3),
+M(1,"Taqdimotni PDF ga aylantirish qayerda?",["File > Export / Save As > PDF","Insert > PDF","Home > Copy","View > Notes"],0),
+M(1,"Bir nechta obyektni guruhlash tugmalari qaysi?",["Ctrl+H","Ctrl+G","Ctrl+J","Ctrl+Q"],1),
+M(1,"Align vositasi nima qiladi?",["Rang beradi","Obyektni oʻchiradi","Obyektlarni tekislaydi","Slaydni saqlaydi"],2),
+M(1,"Format Painter nima qiladi?",["Rasm chizadi","Slayd qoʻshadi","Matn tarjima qiladi","Formatni boshqa obyektga nusxalaydi"],3),
+M(1,"Joriy slayddan boshlab koʻrsatish tugmalari qaysi?",["Shift+F5","F7","Ctrl+F5","Alt+F5"],0),
+M(1,"Slayd raqamini qoʻshish qayerda?",["Home","Insert > Slide Number","Design","Review"],1),
+M(1,"Slayd nisbati (16:9 yoki 4:3) qaysi vositada oʻzgartiriladi?",["Font","Align","Slide Size","Paste"],2),
+M(1,"WordArt nima?",["Jadval turi","Video turi","Tovush turi","Bezakli matn effekti"],3),
+M(2,"Slide Master nima uchun kerak?",["Barcha slaydlar maketini bir joydan boshqarish","Tovush yozish","Chop etish","Imlo tekshirish"],0),
+M(2,"Animation Pane nimani koʻrsatadi?",["Slaydlar sonini","Animatsiyalar roʻyxati va tartibini","Izohlarni","Shriftlarni"],1),
+M(2,"Motion Path nima?",["Slayd tartibi","Rang sxemasi","Obyekt harakatlanadigan yoʻl chizigʻi","Fayl yoʻli"],2),
+M(2,"Morph oʻtishi nima qiladi?",["Slaydni oʻchiradi","Matnni tarjima qiladi","Rangni oʻzgartiradi","Ikki slayd orasida obyektlarni silliq oʻzgartirib koʻrsatadi"],3),
+M(2,"Presenter View nima?",["Taqdimotchiga izoh, taymer va keyingi slaydni koʻrsatadigan rejim","Chop etish rejimi","Fayl arxivi","Rasm tahrirlagichi"],0),
+M(2,"Rehearse Timings nima qiladi?",["Rang beradi","Har bir slayd uchun vaqtni yozib oladi","Fayl hajmini kamaytiradi","Imlo tekshiradi"],1),
+M(2,"Animation Trigger nima?",["Slayd turi","Shrift turi","Animatsiyani obyektga bosilganda ishga tushirish sozlamasi","Fon turi"],2),
+M(2,"Section (boʻlim) nima uchun kerak?",["Rasm uchun","Ovoz uchun","Jadval uchun","Slaydlarni mavzu boʻyicha guruhlash uchun"],3),
+M(2,"Custom Slide Show nima?",["Tanlangan slaydlardan alohida koʻrsatuv tuzish","Shrift toʻplami","Rang sxemasi","Fayl turi"],0),
+M(2,"Shriftlarni faylga joylash (Embed fonts) nima uchun kerak?",["Fayl hajmini kamaytirish uchun","Boshqa kompyuterda ham shrift toʻgʻri koʻrinishi uchun","Rang uchun","Animatsiya uchun"],1),
+M(2,"Action Button nima qiladi?",["Rasm kesadi","Matn yozadi","Bosilganda slaydga yoki faylga oʻtkazadi","Tovush oʻchiradi"],2),
+M(2,"Zoom funksiyasi nima uchun ishlatiladi?",["Rang uchun","Matn uchun","Shrift uchun","Slaydlar oʻrtasida interaktiv navigatsiya uchun"],3),
+M(2,"Merge Shapes nima qiladi?",["Shakllarni birlashtirib yangi shakl yaratadi","Slaydlarni birlashtiradi","Fayllarni birlashtiradi","Matnni birlashtiradi"],0),
+M(2,"Compress Pictures nima uchun kerak?",["Rang uchun","Rasm hajmini va fayl oʻlchamini kamaytirish uchun","Rasmni kattalashtirish uchun","Animatsiya uchun"],1),
+M(2,"Selection Pane nima koʻrsatadi?",["Faqat rasmlarni","Faqat matnni","Slayddagi barcha obyektlar roʻyxatini (yashirish va tartiblash)","Faqat izohlarni"],2),
+M(2,"Reading View nima?",["Chop etish rejimi","Tahrir rejimi","Tovush rejimi","Oynada koʻrib chiqish uchun ixcham koʻrsatuv rejimi"],3),
+M(2,"Kiosk rejimi (Browsed at a kiosk) nima qiladi?",["Taqdimotni oʻzi takrorlab, tugmasiz ishlaydi","Faylni oʻchiradi","Parol qoʻyadi","Rasm qoʻshadi"],0),
+M(2,"Hide Slide nima qiladi?",["Slaydni oʻchiradi","Slaydni koʻrsatuvda oʻtkazib yuboradi, lekin faylda saqlaydi","Slaydni qulflaydi","Slaydni nusxalaydi"],1),
+M(2,"Yaxshi slayd uchun qaysi tavsiya toʻgʻri?",["Koʻp matn yozish","Juda koʻp rang ishlatish","Qisqa tezislar va aniq rasmlar","Kichik shrift ishlatish"],2),
+M(2,"Taqdimotni video fayl sifatida saqlash qayerda?",["Insert > Video","Home > Font","Design > Themes","File > Export > Create a Video"],3),
+W("How would you structure a 10-minute presentation? Name the main slide design principles.","About 8-10 slides, one idea per slide, minimal text, strong visuals, a clear opening, key points and a closing call to action, with a consistent master layout.","one idea,visual,minimal,structure"),
+W("What is the Slide Master and why is it useful?","It controls the layout, fonts and colors of all slides from one place, keeping the deck consistent and saving time.","layout,all slides,consistent,master"),
+W("What is the difference between a transition and an animation?","A transition is the effect between slides; an animation is the effect applied to objects on a slide.","between slides,objects,effect"),
+W("What is Presenter View?","A mode that shows notes, a timer and the next slide only to the presenter, while the audience sees the slide.","notes,timer,next"),
+W("How do you make a presentation accessible?","Add alt text to images, use good color contrast and readable fonts, keep a logical reading order and add captions to video.","alt text,contrast,font"),
+W("How do you embed a video in a slide?","Use Insert > Video, choose the file, then set how it plays (automatically or on click).","insert,video,play"),
+W("Explain the principle of one idea per slide.","Each slide focuses on a single message with less text, so the audience follows it more easily.","one,message,less text"),
+W("How can you share a presentation as a PDF or handouts?","Use File > Export or Save As PDF, or print as Handouts with several slides per page.","export,pdf,handout"),
+W("What are sections and when should you use them?","Sections group slides into named parts, which helps organize long decks.","group,organize,long"),
+W("How do hyperlinks and action buttons make a presentation interactive?","They link to other slides, files or websites so you can navigate non-linearly during the show.","slide,website,navigate,link"),
+W("Что такое образец слайдов (Slide Master) и зачем он нужен?","Он управляет макетом, шрифтами и цветами всех слайдов из одного места и делает презентацию единообразной.","макет,всех слайд,единообраз"),
+W("Чем переход отличается от анимации?","Переход — эффект между слайдами, анимация — эффект для объектов на слайде.","между,объект,эффект"),
+W("Что такое режим докладчика?","Режим, в котором только докладчик видит заметки, таймер и следующий слайд.","заметк,таймер,следующ"),
+W("Как сделать презентацию доступной?","Добавить альтернативный текст к изображениям, использовать контрастные цвета и читаемые шрифты.","альтернатив,контраст,шрифт"),
+W("Как вставить видео в слайд?","Вставка → Видео, выбрать файл и настроить воспроизведение (автоматически или по щелчку).","вставк,видео,воспроизв"),
+W("В чём принцип «одна идея на слайд»?","Каждый слайд посвящён одному сообщению, текста мало, потому его легче воспринять.","одно,сообщен,мало"),
+W("Как сохранить презентацию в PDF?","Файл → Экспорт или Сохранить как, выбрать формат PDF.","файл,экспорт,pdf"),
+W("Что такое разделы в PowerPoint?","Разделы группируют слайды по темам и помогают организовать длинные презентации.","группир,организ,тем"),
+W("Как гиперссылки и управляющие кнопки делают презентацию интерактивной?","Они ведут на другие слайды, файлы или сайты, чтобы переходить в любом порядке.","слайд,сайт,переход"),
+W("Как настроить автоматическую смену слайдов?","Переходы → отметить «После» и задать время, либо использовать «Репетиция с записью времени».","переход,после,время")
+];
+P.py={n:"Python asoslari",i:"🐍",q:[
+M(0,"Python nima?",["Dasturlash tili","Brauzer","Operatsion tizim","Matn muharriri"],0),
+M(0,"Ekranga chiqarish funksiyasi qaysi?",["echo()","print()","show()","write()"],1),
+M(0,"Python da izoh qaysi belgi bilan boshlanadi?",["//","--","#","/*"],2),
+M(0,"Python fayl kengaytmasi qaysi?",[".pt",".pyt",".python",".py"],3),
+M(0,"x = 5 nimani bildiradi?",["x ga 5 qiymatini berish","x va 5 tengligini tekshirish","x ni oʻchirish","x ni chop etish"],0),
+M(0,"Butun son turi qaysi?",["float","int","str","bool"],1),
+M(0,"Kasr son turi qaysi?",["int","str","float","list"],2),
+M(0,"Matn turi qaysi?",["char","text","string1","str"],3),
+M(0,"Mantiqiy tur qiymatlari qaysi?",["True va False","Yes va No","1 va 2","On va Off"],0),
+M(0,"Foydalanuvchidan maʼlumot oluvchi funksiya qaysi?",["get()","input()","read()","scan()"],1),
+M(0,"Qoʻshish operatori qaysi?",["&","plus","+","add"],2),
+M(0,"Koʻpaytirish operatori qaysi?",["x","mul","&","*"],3),
+M(0,"Darajaga koʻtarish operatori qaysi?",["**","^","//","%%"],0),
+M(0,"Butun qismga boʻlish operatori qaysi?",["/","//","%","div"],1),
+M(0,"Boʻlishdan qoldiqni topuvchi operator qaysi?",["/","//","%","&"],2),
+M(0,"Roʻyxat (list) qaysi qavs bilan yoziladi?",["()","{}","<>","[]"],3),
+M(0,"Roʻyxat uzunligini beruvchi funksiya qaysi?",["len()","size()","count()","length()"],0),
+M(0,"Python da indekslash nechadan boshlanadi?",["1","0","-1","2"],1),
+M(0,"type(5) qaysi turni koʻrsatadi?",["float","str","int","bool"],2),
+M(0,"Shartni tekshiruvchi kalit soʻz qaysi?",["when","check","case","if"],3),
+M(0,"Takrorlash (tsikl) kalit soʻzlaridan biri qaysi?",["for","loopx","repeatx","do"],0),
+M(0,"Funksiya eʼlon qilish kalit soʻzi qaysi?",["func","def","function","fn"],1),
+M(0,"Python katta va kichik harfni farqlaydimi?",["Yoʻq","Faqat oʻzgaruvchida","Ha","Faqat funksiyada"],2),
+M(0,"Ikki matnni birlashtiruvchi operator qaysi?",["&","-","*","+"],3),
+M(0,"Tenglikni tekshiruvchi operator qaysi?",["==","=","=>","!"],0),
+M(0,"Qiymat berish operatori qaysi?",["==","=","!=","=>"],1),
+M(0,"print(2+3) nimani chiqaradi?",["23","2+3","5","Xato"],2),
+M(0,"Python muallifi kim?",["Linus Torvalds","Bill Gates","Dennis Ritchie","Guido van Rossum"],3),
+M(0,"Python kodini bajaruvchi dastur nima deyiladi?",["Interpretator","Brauzer","Shrift","Printer"],0),
+M(0,"Matnni qanday tirnoqda yozish mumkin?",["Faqat qoʻsh","Bitta ham, qoʻsh ham","Faqat bitta","Tirnoqsiz"],1),
+M(1,"Roʻyxatga element qoʻshuvchi metod qaysi?",["add()","push()","append()","put()"],2),
+M(1,"Roʻyxatning oxirgi elementi qanday olinadi?",["list[last]","list[0]","list[end]","list[-1]"],3),
+M(1,"range(5) qaysi sonlarni hosil qiladi?",["0 dan 4 gacha","1 dan 5 gacha","0 dan 5 gacha","1 dan 4 gacha"],0),
+M(1,"Lugʻat (dict) nima saqlaydi?",["Faqat sonlar","Kalit-qiymat juftlarini","Faqat matn","Faqat roʻyxat"],1),
+M(1,"Kortej (tuple) qanday xususiyatga ega?",["Oʻzgartirib boʻlmaydi","Faqat son saqlaydi","Oʻzgaruvchan","Tartibsiz"],0),
+M(1,"Toʻplam (set) elementlari qanday?",["Takrorlanadi","Faqat matn","Takrorlanmaydi","Tartiblangan"],2),
+M(1,"elif nima uchun ishlatiladi?",["Tsiklni toʻxtatish","Qoʻshimcha shartni tekshirish","Funksiya yozish","Xato ushlash"],1),
+M(1,"else bloki qachon bajariladi?",["Har doim","Hech qachon","Tsikl boshida","Shart rost boʻlmasa"],3),
+M(1,"while tsikli qachon toʻxtaydi?",["Shart yolgʻon boʻlganda","Bir marta ishlagach","Doim ishlaydi","10 marta"],0),
+M(1,"break nima qiladi?",["Tsiklni toʻxtatadi","Keyingi qadamga oʻtadi","Funksiyadan chiqadi","Faylni yopadi"],0),
+M(1,"continue nima qiladi?",["Dasturni tugatadi","Tsiklning keyingi iteratsiyasiga oʻtadi","Tsiklni toʻxtatadi","Xato beradi"],1),
+M(1,"return nima qiladi?",["Matn chiqaradi","Tsiklni takrorlaydi","Funksiyadan qiymat qaytaradi","Fayl ochadi"],2),
+M(1,"Besh harfli soʻzning len() natijasi qanday?",["4","6","0","5"],3),
+M(1,"upper() metodi nima qiladi?",["Harflarni katta qiladi","Harflarni kichik qiladi","Matnni oʻchiradi","Matnni teskari qiladi"],0),
+M(1,"int() funksiyasi nima qiladi?",["Sonni matnga aylantiradi","Qiymatni butun songa aylantiradi","Sonni yaxlitlaydi","Son kiritadi"],1),
+M(1,"str() funksiyasi nima qiladi?",["Matnni songa aylantiradi","Matnni kesadi","Qiymatni matnga aylantiradi","Matn qidiradi"],2),
+M(1,"and operatori qachon True beradi?",["Bittasi rost boʻlsa","Hech biri rost boʻlmasa","Doim","Ikkala shart ham rost boʻlsa"],3),
+M(1,"or operatori qachon True beradi?",["Kamida bitta shart rost boʻlsa","Ikkalasi rost boʻlsa","Hech qachon","Ikkalasi yolgʻon boʻlsa"],0),
+M(1,"not operatori nima qiladi?",["Qiymatni oshiradi","Mantiqiy qiymatni teskarisiga oʻzgartiradi","Qiymatni oʻchiradi","Sonni kamaytiradi"],1),
+M(1,"list[1:3] qaysi elementlarni beradi?",["0, 1, 2","1, 2, 3","1 va 2 indeksdagilarni","3-elementni"],2),
+M(1,"import nima uchun ishlatiladi?",["Fayl oʻchirish","Funksiya yozish","Matn chiqarish","Modulni dasturga ulash"],3),
+M(1,"math.sqrt(16) natijasi qanday?",["4.0","8.0","256","2.0"],0),
+M(1,"Roʻyxatni joyida saralovchi metod qaysi?",["order()","sort()","arrange()","rank()"],1),
+M(1,"f-string nima uchun kerak?",["Fayl ochish","Sonni yaxlitlash","Oʻzgaruvchilarni matn ichiga qoʻyish","Funksiya yozish"],2),
+M(1,"True + True natijasi qanday?",["True","1","Xato","2"],3),
+M(1,"10 / 4 natijasi qanday?",["2.5","2","3","2.0"],0),
+M(1,"10 // 4 natijasi qanday?",["2.5","2","3","1"],1),
+M(1,"10 % 4 natijasi qanday?",["0","1","2","4"],2),
+M(1,"in operatori nima tekshiradi?",["Tenglikni","Turini","Uzunligini","Tarkibida borligini"],3),
+M(1,"Faylni ochuvchi funksiya qaysi?",["open()","file()","read()","load()"],0),
+M(2,"List comprehension nima?",["Roʻyxatni bir qatorda yaratishning qisqa usuli","Roʻyxat turi","Xato turi","Fayl turi"],0),
+M(2,"lambda nima?",["Modul","Nomsiz qisqa funksiya","Tsikl","Sinf"],1),
+M(2,"*args nima uchun kerak?",["Lugʻat yaratish","Xato ushlash","Funksiyaga ixtiyoriy sondagi pozitsion argumentlar berish","Fayl ochish"],2),
+M(2,"**kwargs nima uchun kerak?",["Roʻyxat saralash","Modul ulash","Matn kesish","Ixtiyoriy sondagi nomli argumentlar berish"],3),
+M(2,"try/except nima uchun ishlatiladi?",["Xatolarni ushlash va qayta ishlash","Tsikl yozish","Funksiya eʼlon qilish","Modul ulash"],0),
+M(2,"finally bloki qachon bajariladi?",["Faqat xato boʻlsa","Xato boʻlsa ham, boʻlmasa ham","Faqat xato boʻlmasa","Hech qachon"],1),
+M(2,"Sinf (class) nima?",["Funksiya turi","Tsikl turi","Obʼyektlar uchun shablon","Modul nomi"],2),
+M(2,"__init__ metodi nima qiladi?",["Sinfni oʻchiradi","Matn chiqaradi","Modul ulaydi","Obʼyekt yaratilganda chaqiriladigan konstruktor"],3),
+M(2,"self nimani bildiradi?",["Sinfning joriy obʼyektini","Modul nomini","Funksiya turini","Xato turini"],0),
+M(2,"Meros olish (inheritance) nima?",["Faylni nusxalash","Sinfning boshqa sinf xususiyatlarini olishi","Funksiyani oʻchirish","Modulni yuklash"],1),
+M(2,"Qaysi tur oʻzgaruvchan (mutable)?",["tuple","str","list","int"],2),
+M(2,"is va == farqi nima?",["Farqi yoʻq","is qiymatni, == xotira manzilini solishtiradi","is faqat sonlar uchun","is bir obʼyekt ekanini, == qiymat tengligini tekshiradi"],3),
+M(2,"global kalit soʻzi nima qiladi?",["Funksiya ichida global oʻzgaruvchini oʻzgartirishga ruxsat beradi","Modul ulaydi","Xato ushlaydi","Sinf yaratadi"],0),
+M(2,"yield nima qiladi?",["Dasturni toʻxtatadi","Generator funksiyada qiymat beradi va holatni saqlaydi","Xato chiqaradi","Faylni yopadi"],1),
+M(2,"Dekorator nima?",["Rang beruvchi modul","Sinf turi","Funksiyaning xatti-harakatini oʻzgartiruvchi funksiya","Roʻyxat turi"],2),
+M(2,"with open(...) nima uchun qulay?",["Tez ishlaydi","Faylni oʻchiradi","Fayl hajmini kamaytiradi","Faylni avtomatik yopadi"],3),
+M(2,"pip nima?",["Python paket menejeri","Matn muharriri","Funksiya turi","Operator"],0),
+M(2,"Virtual muhit (venv) nima uchun kerak?",["Tezlashtirish uchun","Loyiha kutubxonalarini boshqalardan ajratish uchun","Rasm chizish uchun","Xato ushlash uchun"],1),
+M(2,"Rekursiya nima?",["Tsikl turi","Modul turi","Funksiyaning oʻzini chaqirishi","Sinf turi"],2),
+M(2,"map() nima qiladi?",["Roʻyxatni saralaydi","Elementlarni oʻchiradi","Xarita chizadi","Funksiyani har bir elementga qoʻllaydi"],3),
+M(2,"filter() nima qiladi?",["Shartga mos elementlarni ajratadi","Roʻyxatni teskari qiladi","Sonlarni yigʻadi","Matnni kesadi"],0),
+M(2,"zip() nima qiladi?",["Fayl arxivlaydi","Bir nechta ketma-ketlikni juftlab birlashtiradi","Roʻyxatni saralaydi","Matnni siqadi"],1),
+M(2,"enumerate() nima beradi?",["Elementlar yigʻindisini","Faqat indekslarni","Indeks va element juftlarini","Uzunlikni"],2),
+M(2,"set(royxat) nima qiladi?",["Saralaydi","Teskari qiladi","Ikkilantiradi","Takrorlanuvchilarni olib tashlaydi"],3),
+M(2,"dict.get(kalit) KeyError dan qanday farq qiladi?",["Kalit yoʻq boʻlsa xato bermay None qaytaradi","Doim xato beradi","Kalitni oʻchiradi","Lugʻatni tozalaydi"],0),
+M(2,"JSON bilan ishlash uchun qaysi modul ishlatiladi?",["csv","json","math","os"],1),
+M(2,"Tasodifiy sonlar uchun qaysi modul ishlatiladi?",["math","time","random","sys"],2),
+M(2,"sorted() va list.sort() farqi nima?",["Farqi yoʻq","sorted faqat son uchun","sort yangi roʻyxat qaytaradi","sorted yangi roʻyxat qaytaradi, sort joyida saralaydi"],3),
+M(2,"Ichma-ich roʻyxatni toʻliq nusxalash uchun qaysi funksiya ishlatiladi?",["copy.deepcopy()","list.copy()","copy.move()","clone()"],0),
+M(2,"GIL nima?",["Grafik kutubxona","Bir vaqtda faqat bitta oqim bayt-kodni bajarishini cheklovchi mexanizm","Xato turi","Fayl formati"],1),
+W("Python ning asosiy afzalliklarini yozing.","Sintaksisi oddiy va oson oʻqiladi, kutubxonalari juda koʻp, sunʼiy intellekt, veb va maʼlumot tahlilida keng qoʻllanadi.","oddiy,oson,kutubxona"),
+W("list va tuple farqi nima?","list oʻzgaruvchan (elementlarini oʻzgartirish mumkin), tuple esa oʻzgarmas.","zgar,list,tuple"),
+W("Funksiya nima va nega kerak?","Funksiya nomlangan kod bloki; kodni takrorlamaslik va qayta ishlatish uchun kerak.","kod,takror,blok"),
+W("for va while tsikllarining farqini tushuntiring.","for ketma-ketlik elementlari boʻyicha yuradi, while esa shart rost boʻlguncha takrorlaydi.","for,while,shart"),
+W("Lugʻat (dict) nima? Misol keltiring.","Kalit-qiymat juftlarini saqlaydigan tur, masalan ism va yosh juftlari.","kalit,qiymat"),
+W("Istisno (exception) bilan qanday ishlanadi?","try blokiga xavfli kod yoziladi, xato boʻlsa except bloki uni ushlaydi va dastur toʻxtamaydi.","try,except,xato"),
+W("Sinf va obʼyekt farqi nima?","Sinf shablon, obʼyekt esa shu shablondan yaratilgan nusxa.","sinf,shablon,nusxa"),
+W("Modul va paket nima?","Modul bitta .py fayl, paket esa modullar toʻplami; ular import orqali ulanadi.","modul,import,fayl"),
+W("List comprehension ning afzalligi nima?","Roʻyxatni bir qatorda qisqa va oʻqilishi oson shaklda yaratish imkonini beradi.","qisqa,qator,xat"),
+W("Virtual muhit (venv) nima uchun kerak?","Har bir loyiha uchun kutubxonalarni alohida oʻrnatib, versiyalar toʻqnashuvini oldini oladi.","kutubxona,loyiha,alohida")
+]};
+P.ai={n:"Sunʼiy intellekt asoslari",i:"🤖",q:[
+M(0,"Sunʼiy intellekt (SI) nima?",["Inson aqlini talab qiladigan vazifalarni bajara oladigan kompyuter tizimlari","Faqat robotlar","Internet tarmogʻi","Kompyuter oʻyini"],0),
+M(0,"Sunʼiy intellekt termini 1956 yilda qaysi anjumanda paydo boʻlgan?",["Silikon vodiysi","Dartmut anjumani","Parij anjumani","Tokio anjumani"],1),
+M(0,"Mashinali oʻqitish (ML) nima?",["Kompyuter yigʻish","Dastur yozishni taqiqlash","Maʼlumotlardan oʻrganadigan algoritmlar","Internet tezligi"],2),
+M(0,"Chatbot nima?",["Rasm tahrirlagich","Fayl arxivator","Antivirus","Foydalanuvchi bilan suhbatlashuvchi dastur"],3),
+M(0,"Robot va sunʼiy intellekt bir xil narsami?",["Yoʻq, robot jismoniy qurilma, SI esa dasturiy aql","Ha, aynan bir xil","Faqat uyda","Faqat zavodda"],0),
+M(0,"Siri va Alexa qanday SI misoli?",["Oʻyin dvigateli","Ovozli yordamchi","Antivirus","Veb brauzer"],1),
+M(0,"Tasvirlarni tanish sohasi qanday nomlanadi?",["Cloud Storage","Data Entry","Computer Vision","Web Design"],2),
+M(0,"Inson tilini tushunish sohasi qanday nomlanadi?",["Robotics","Hardware","Networking","NLP"],3),
+M(0,"Neyron tarmoq nimadan ilhomlangan?",["Inson miyasidagi neyronlardan","Internet kabellaridan","Quyosh panellaridan","Kitoblardan"],0),
+M(0,"SI sohasida eng mashhur dasturlash tili qaysi?",["HTML","Python","CSS","Word"],1),
+M(0,"Mashina tarjimasiga misol qaysi?",["Excel","Paint","Google Translate","Notepad"],2),
+M(0,"YouTube va Netflix tavsiyalari qaysi texnologiyaga misol?",["Matn muharriri","Antivirus","Fayl menejeri","Tavsiya tizimi (SI)"],3),
+M(0,"Telefonni yuz bilan ochish nimaga misol?",["Yuzni tanish (SI)","Parol kiritish","Qoʻlda ochish","Oddiy qulf"],0),
+M(0,"Algoritm nima?",["Kompyuter turi","Muayyan masalani hal qilish qadamlari ketma-ketligi","Dastur nomi","Rasm formati"],1),
+M(0,"Maʼlumotlar (data) SI uchun nima?",["Qoʻshimcha emas","Reklama","Oʻrganish uchun asosiy material","Faqat xotira"],2),
+M(0,"Generativ SI nima qiladi?",["Faqat qidiradi","Faqat tarjima qiladi","Faqat saqlaydi","Yangi matn, rasm yoki musiqa yaratadi"],3),
+M(0,"ChatGPT qanday turdagi tizim?",["Katta til modeli asosidagi chatbot","Antivirus","Oʻyin","Brauzer"],0),
+M(0,"Oʻzi haydaydigan avtomobil nimani qoʻllaydi?",["Faqat GPS","Sunʼiy intellektni","Faqat radio","Faqat dvigatelni"],1),
+M(0,"Mashinalar fikrlay oladimi degan Turing testini kim taklif qilgan?",["Bill Gates","Stiv Jobs","Alan Turing","Ilon Mask"],2),
+M(0,"SI qaysi sohalarda ishlatiladi?",["Faqat oʻyinlarda","Faqat harbiyda","Faqat maktabda","Tibbiyot, taʼlim, transport va boshqa koʻp sohalarda"],3),
+M(0,"Dipfeyk (deepfake) nima?",["SI yordamida yaratilgan soxta video yoki rasm","Antivirus turi","Dasturlash tili","Internet tezligi"],0),
+M(0,"Prompt nima?",["Kompyuter qismi","SI ga beriladigan soʻrov yoki topshiriq","Fayl turi","Internet manzili"],1),
+M(0,"SI dagi tarafkashlik (bias) nima?",["Tezlik","Rang","Maʼlumotdagi adolatsizlikning natijaga oʻtishi","Xotira hajmi"],2),
+M(0,"SI xato qilishi mumkinmi?",["Yoʻq, hech qachon","Faqat oyda","Faqat tunda","Ha, mumkin"],3),
+M(0,"Dataset nima?",["Maʼlumotlar toʻplami","Dastur turi","Kompyuter markasi","Rasm effekti"],0),
+M(0,"Elektron pochtadagi spam filtri nimaga misol?",["Oddiy kalkulyator","Mashinali oʻqitish","Printer","Monitor"],1),
+M(0,"Qaysi biri mashinali oʻqitish turi?",["Veb dizayn","Matn terish","Nazoratli oʻqitish (supervised)","Fayl nusxalash"],2),
+M(0,"Sunʼiy intellektning asosiy maqsadi nima?",["Kompyuterni sekinlashtirish","Maʼlumotni oʻchirish","Odamlarni almashtirish","Mashinalarga aqlli xatti-harakatni oʻrgatish"],3),
+M(0,"Chang yutgich robot SI ning qanday misoli?",["Oddiy, kundalik hayotdagi misol","Mumkin emas","Faqat laboratoriya","Faqat harbiy"],0),
+M(1,"Nazoratli oʻqitishda (supervised learning) qanday maʼlumot ishlatiladi?",["Yorliqsiz","Yorliqli (javobi maʼlum)","Rasmsiz","Faqat matnsiz"],1),
+M(1,"Nazoratsiz oʻqitish (unsupervised) nima qiladi?",["Javob beradi","Yorliqni oʻchiradi","Yorliqsiz maʼlumotdan tuzilma va guruhlarni topadi","Dasturni toʻxtatadi"],2),
+M(1,"Mustahkamlovchi oʻqitishda (reinforcement) nimadan oʻrganiladi?",["Rasmlardan","Matnlardan","Jadvallardan","Mukofot va jazodan"],3),
+M(1,"Klassifikatsiya masalasi nima qiladi?",["Obyektni toifaga ajratadi","Son qiymatni bashorat qiladi","Rasm chizadi","Faylni siqadi"],0),
+M(1,"Regressiya masalasi nima qiladi?",["Toifaga ajratadi","Uzluksiz son qiymatni bashorat qiladi","Matn tarjima qiladi","Rasm tahrirlaydi"],1),
+M(1,"Klasterlash nima?",["Maʼlumotni oʻchirish","Matnni tarjima qilish","Oʻxshash obyektlarni guruhlash","Dastur yozish"],2),
+M(1,"Overfitting (haddan tashqari moslashish) nima?",["Model juda tez ishlashi","Model xotirani oʻchirishi","Model juda sodda boʻlishi","Model mashq maʼlumotini yodlab, yangi maʼlumotda yomon ishlashi"],3),
+M(1,"Underfitting nima?",["Model juda sodda boʻlib, mashq maʼlumotida ham yomon ishlashi","Model juda murakkab boʻlishi","Model tez ishlashi","Model xotirasi toʻlishi"],0),
+M(1,"Test toʻplami nima uchun kerak?",["Modelni oʻqitish uchun","Modelni koʻrilmagan maʼlumotda tekshirish uchun","Maʼlumotni oʻchirish uchun","Rasm chizish uchun"],1),
+M(1,"Feature (xususiyat) nima?",["Natija","Xato","Modelga kirish sifatida beriladigan maʼlumot belgisi","Dastur nomi"],2),
+M(1,"Label (yorliq) nima?",["Kirish maʼlumoti","Fayl nomi","Model turi","Namunaning toʻgʻri javobi"],3),
+M(1,"Neyron tarmoq qatlamlari qaysilar?",["Kirish, yashirin va chiqish qatlamlari","Faqat chiqish","Faqat kirish","Faqat yashirin"],0),
+M(1,"Chuqur oʻqitish (deep learning) nima?",["Bitta qatlamli model","Koʻp qatlamli neyron tarmoqlar bilan oʻqitish","Maʼlumotni oʻchirish","Qoʻlda dasturlash"],1),
+M(1,"Aktivatsiya funksiyasi nima qiladi?",["Maʼlumot saqlaydi","Faylni ochadi","Neyron chiqishini belgilaydi","Internetga ulaydi"],2),
+M(1,"Gradient descent nima?",["Rasm turi","Fayl formati","Matn usuli","Xatoni kamaytirish uchun parametrlarni yangilash usuli"],3),
+M(1,"Epoch nima?",["Butun mashq toʻplamining modeldan bir marta oʻtishi","Bitta neyron","Bitta xato","Bitta fayl"],0),
+M(1,"Yoʻqotish funksiyasi (loss) nimani oʻlchaydi?",["Tezlikni","Model xatosini","Xotirani","Narxni"],1),
+M(1,"CNN asosan nima uchun ishlatiladi?",["Matn terish","Ovoz yozish","Tasvirlarni tahlil qilish","Fayl siqish"],2),
+M(1,"RNN asosan nima uchun ishlatiladi?",["Rasm chizish","Fayl oʻchirish","Rang tanlash","Ketma-ketliklar (matn, vaqt qatorlari) bilan ishlash"],3),
+M(1,"Transformer arxitekturasi nimaga asoslangan?",["Diqqat (attention) mexanizmiga","Faqat rasmga","Faqat ovozga","Faqat jadvalga"],0),
+M(1,"LLM nima?",["Kichik dastur","Katta til modeli","Rasm formati","Antivirus"],1),
+M(1,"Til modellarida token nima?",["Parol","Fayl nomi","Matnning kichik boʻlagi","Rasm piksel"],2),
+M(1,"Accuracy (aniqlik) nimani bildiradi?",["Tezlikni","Xotirani","Narxni","Toʻgʻri bashoratlar ulushini"],3),
+M(1,"Confusion matrix nima?",["Bashorat va haqiqiy natijalarni solishtiruvchi jadval","Rasm turi","Dastur nomi","Fayl menejeri"],0),
+M(1,"Maʼlumotni tozalash (data cleaning) nima?",["Maʼlumotni koʻpaytirish","Xato va boʻsh qiymatlarni tuzatish","Faylni oʻchirish","Rasm chizish"],1),
+M(1,"Normalizatsiya nima qiladi?",["Maʼlumotni oʻchiradi","Maʼlumotni shifrlaydi","Qiymatlarni bir shkalaga keltiradi","Faylni arxivlaydi"],2),
+M(1,"scikit-learn nima?",["Oʻyin","Brauzer","Matn muharriri","Mashinali oʻqitish uchun Python kutubxonasi"],3),
+M(1,"TensorFlow va PyTorch nima?",["Chuqur oʻqitish kutubxonalari","Oʻyinlar","Antiviruslar","Brauzerlar"],0),
+M(1,"SI da shaxsiy maʼlumotlarni himoya qilish nega muhim?",["Muhim emas","Foydalanuvchi maxfiyligini saqlash uchun","Tezlik uchun","Dizayn uchun"],1),
+M(1,"Hallyutsinatsiya (SI da) nima?",["Tez ishlash","Xotirani tozalash","Modelning notoʻgʻri maʼlumotni ishonch bilan aytishi","Rasm yaratish"],2),
+M(2,"Backpropagation nima?",["Maʼlumot yuklash","Xatoni teskari yoʻnalishda tarqatib, vaznlarni yangilash algoritmi","Rasm siqish","Dastur yozish"],1),
+M(2,"Learning rate (oʻrganish tezligi) nimani belgilaydi?",["Maʼlumot hajmini","Qatlamlar sonini","Vaznlarni yangilash qadam kattaligini","Fayl nomini"],2),
+M(2,"Dropout nima uchun ishlatiladi?",["Maʼlumotni oʻchirish uchun","Tezlashtirish uchun","Rasm uchun","Overfitting ni kamaytirish uchun"],3),
+M(2,"Batch size nima?",["Bir yangilanishda ishlatiladigan namunalar soni","Epoch lar soni","Qatlamlar soni","Xato qiymati"],0),
+M(2,"Precision (aniqlik, ijobiy bashorat) nimani bildiradi?",["Barcha ijobiylarning topilgan ulushi","Ijobiy deb bashorat qilinganlarning qanchasi haqiqatan ijobiy ekanini","Umumiy xatoni","Tezlikni"],1),
+M(2,"Recall (toʻliqlik) nimani bildiradi?",["Bashorat tezligini","Xotira hajmini","Haqiqiy ijobiylarning qanchasi topilganini","Qatlamlar sonini"],2),
+M(2,"F1-score nima?",["Fayl hajmi","Tezlik oʻlchovi","Xato turi","Precision va recall ning garmonik oʻrtachasi"],3),
+M(2,"Cross-validation nima?",["Maʼlumotni bir necha boʻlakka boʻlib modelni bir necha marta tekshirish","Fayl nusxalash","Rasm chizish","Dasturni oʻchirish"],0),
+M(2,"Transfer learning nima?",["Faylni koʻchirish","Oldindan oʻqitilgan modeldan yangi masalada foydalanish","Maʼlumotni oʻchirish","Rasm uzatish"],1),
+M(2,"Fine-tuning nima?",["Dasturni oʻchirish","Rasm siqish","Oldindan oʻqitilgan modelni yangi maʼlumotda qoʻshimcha oʻqitish","Fayl yuklash"],2),
+M(2,"Embedding nima?",["Fayl formati","Matn muharriri","Rasm filtri","Soʻz yoki obyektning sonli vektor koʻrinishi"],3),
+M(2,"Attention mexanizmi nima qiladi?",["Kiritishning muhim qismlariga koʻproq eʼtibor beradi","Faylni siqadi","Rasm chizadi","Xotirani tozalaydi"],0),
+M(2,"RAG nima?",["Rasm formati","Tashqi maʼlumotni qidirib, javobni boyituvchi yondashuv","Antivirus","Dasturlash tili"],1),
+M(2,"Prompt engineering nima?",["Kompyuter yigʻish","Maʼlumotni oʻchirish","SI dan yaxshi natija olish uchun soʻrovni toʻgʻri tuzish","Rasm chizish"],2),
+M(2,"Few-shot prompting nima?",["Soʻrovsiz ishlash","Faylni oʻchirish","Rasm chizish","Soʻrovda bir necha misol berish"],3),
+M(2,"Zero-shot nima?",["Misolsiz, faqat topshiriqning oʻzi bilan ishlash","Xatosiz ishlash","Maʼlumotsiz ishlash","Oʻchirilgan model"],0),
+M(2,"Temperature parametri nimani boshqaradi?",["Protsessor issiqligini","Javobning tasodifiyligi va ijodkorligini","Fayl hajmini","Internet tezligini"],1),
+M(2,"GAN nima?",["Matn muharriri","Antivirus","Bir-biri bilan raqobatlashuvchi ikki tarmoqdan iborat generativ model","Dastur nomi"],2),
+M(2,"Diffusion modellari nima qiladi?",["Fayl siqadi","Rasm oʻchiradi","Matn tarjima qiladi","Shovqindan bosqichma-bosqich tasvir hosil qiladi"],3),
+M(2,"Bias-variance kelishuvi nimani anglatadi?",["Model murakkabligi va umumlashtirish oʻrtasidagi muvozanatni","Tezlik va narx oʻrtasidagi muvozanatni","Rang va oʻlchamni","Xotira va diskni"],0),
+M(2,"PCA nima uchun ishlatiladi?",["Rasm chizish uchun","Oʻlchamlarni kamaytirish uchun","Matn tarjimasi uchun","Fayl nusxalash uchun"],1),
+M(2,"k-means qanday algoritm?",["Saralash algoritmi","Qidiruv algoritmi","Klasterlash algoritmi","Shifrlash algoritmi"],2),
+M(2,"Qaror daraxti (decision tree) nima?",["Fayl formati","Antivirus","Rasm turi","Savol-shartlar ketma-ketligi asosida qaror qabul qiluvchi model"],3),
+M(2,"Random forest nima?",["Koʻp qaror daraxtlaridan iborat model","Bitta neyron","Matn turi","Rasm filtri"],0),
+M(2,"k-NN algoritmi qanday ishlaydi?",["Eng uzoq qoʻshnini oladi","Eng yaqin k ta qoʻshni boʻyicha qaror qiladi","Maʼlumotni oʻchiradi","Faylni siqadi"],1),
+M(2,"Vanishing gradient muammosi nima?",["Fayl yoʻqolishi","Internet uzilishi","Chuqur tarmoqda gradientlarning juda kichrayib, oʻrganish sekinlashishi","Ekran oʻchishi"],2),
+M(2,"Mustahkamlovchi oʻqitishda agent nimani maksimallashtiradi?",["Fayl hajmini","Tezlikni","Xotirani","Umumiy mukofotni"],3),
+M(2,"Tushuntiriladigan SI (XAI) nima?",["Model qarorlarini tushunarli qiladigan yondashuv","Faqat ovozli SI","Faqat rasmli SI","Oʻyin turi"],0),
+M(2,"Federated learning nima?",["Maʼlumotni bitta serverga yigʻish","Maʼlumotni qurilmada qoldirib, modelni taqsimlangan oʻqitish","Faylni oʻchirish","Rasm chizish"],1),
+M(2,"AGI (umumiy sunʼiy intellekt) nima?",["Faqat shaxmat oʻynaydigan dastur","Faqat tarjimon","Inson kabi har qanday intellektual vazifani bajara oladigan SI","Antivirus"],2),
+W("Sunʼiy intellekt nima va qayerlarda qoʻllanadi?","SI inson aqlini talab qiladigan vazifalarni bajaradigan tizimlar. U tibbiyotda, taʼlimda, transportda, moliya va qidiruvda qoʻllanadi.","aql,vazifa,tibbiyot"),
+W("Mashinali oʻqitish va chuqur oʻqitish farqi nima?","ML maʼlumotdan oʻrganadigan keng yondashuv. Chuqur oʻqitish esa ML ning koʻp qatlamli neyron tarmoqlar ishlatadigan qismi.","neyron,qatlam,ml"),
+W("Overfitting nima va uni qanday kamaytirish mumkin?","Model mashq maʼlumotini yodlab olib, yangi maʼlumotda yomon ishlaydi. Dropout, koʻproq maʼlumot, cross-validation va soddaroq model yordam beradi.","yodla,dropout,maʼlumot"),
+W("Nazoratli va nazoratsiz oʻqitish farqi nima?","Nazoratli oʻqitishda yorliqli maʼlumot ishlatiladi, nazoratsizda esa yorliqsiz maʼlumotdan tuzilma topiladi.","yorliq,tuzilma"),
+W("Sunʼiy intellekt etikasining asosiy masalalarini sanang.","Tarafkashlik, maxfiylik, javobgarlik, shaffoflik va dipfeyk kabi zararli foydalanish.","tarafkash,maxfiy,javobgar"),
+W("Neyron tarmoq qanday ishlaydi?","Kirish qatlami maʼlumotni oladi, yashirin qatlamlar vaznlar va aktivatsiya funksiyalari orqali qayta ishlaydi, chiqish qatlami natijani beradi.","qatlam,vazn,aktivatsiya"),
+W("Prompt engineering nima?","SI dan kerakli natijani olish uchun soʻrovni aniq, kontekst va misollar bilan tuzish.","prompt,aniq,natija"),
+W("Katta til modeli (LLM) qanday ishlaydi?","Matnni tokenlarga ajratadi va oldingi tokenlarga qarab keyingi tokenni ehtimollik bilan bashorat qiladi.","token,keyingi,model"),
+W("Generativ SI ning xavflari qanday?","Dipfeyk va dezinformatsiya, hallyutsinatsiya (notoʻgʻri maʼlumot), mualliflik huquqi va maxfiylik muammolari.","dipfeyk,hallyutsinatsiya,maxfiy"),
+W("Maʼlumot sifati SI uchun nega muhim?","Sifatsiz yoki tarafkash maʼlumot xato va adolatsiz natijalarga olib keladi, yaxshi maʼlumot esa aniq modelga yordam beradi.","sifat,natija,xato")
+]};
+const app=document.getElementById("app");
+const S={p:null,l:0,i:0,sc:0,name:"",R:{}};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const qs=()=>P[S.p].q.filter(q=>q[0]==S.l);
+function login(){
+app.innerHTML='<h1>Dasturlarni oʻrganish</h1><p class="sub">Testni boshlash uchun ism va familiyangizni yozing. Sertifikatga shu ism yoziladi.</p><div class="box"><input id="fn" placeholder="Ism"><input id="ln" placeholder="Familiya"><button class="btn" onclick="enter()">Kirish</button><div id="fb"></div></div>';
+}
+function enter(){
+const a=document.getElementById("fn").value.trim(),b=document.getElementById("ln").value.trim();
+if(!a||!b){document.getElementById("fb").innerHTML='<div class="fb bad">Ism va familiyani toʻliq yozing.</div>';return}
+S.name=a+" "+b;home();
+}
+function home(){
+if(!S.name){login();return}
+S.p=null;
+app.innerHTML='<h1>Salom, '+esc(S.name)+'</h1><p class="sub">Dasturni tanlang va 4 ta darajani ham yeching. Oxirida sertifikat olasiz.</p><div class="grid">'+
+Object.keys(P).map(k=>`<button class="card" onclick="pick('${k}')"><span>${P[k].i}</span><b>${P[k].n}</b><small>${P[k].q.length} ta savol</small></button>`).join("")+"</div>";
+}
+function pick(k){S.p=k;lv(0)}
+function lv(l){S.l=l;S.i=0;S.sc=0;show()}
+function show(){
+const q=qs(),c=q[S.i];
+let h=`<button class="back" onclick="home()">← Dasturlar</button><h2>${P[S.p].i} ${P[S.p].n}</h2><div class="tabs">`+
+L.map((n,i)=>`<button class="tab${i==S.l?" on":""}" onclick="lv(${i})">${n}</button>`).join("")+"</div>";
+if(!c){
+(S.R[S.p]=S.R[S.p]||{})[S.l]=[S.sc,q.length];
+const all=[0,1,2,3].every(i=>S.R[S.p][i]);
+h+=`<div class="box"><h3>Natija: ${S.sc} / ${q.length}</h3><p class="sub">${all?"Barcha darajalar tugadi!":"Keyingi darajaga oʻting yoki bu darajani qayta ishlang."}</p>${all?'<button class="btn" onclick="cert()">Sertifikat olish</button> ':""}<button class="btn" onclick="lv(S.l)">Qayta boshlash</button></div>`;
+app.innerHTML=h;return;
+}
+h+=`<div class="box"><small>Savol ${S.i+1} / ${q.length}${c[1]=="w"?" · yozma":""}</small><p class="q">${esc(c[2])}</p>`;
+if(c[1]=="m")h+=c[3].map((o,j)=>`<button class="opt" onclick="ans(${j})">${esc(o)}</button>`).join("");
+else h+='<textarea id="t" rows="4" placeholder="Javobingizni yozing"></textarea><button class="btn" id="chkb" onclick="chk()">Tekshirish</button>';
+h+='<div id="fb"></div></div>';
+app.innerHTML=h;
+}
+const nextBtn=()=>'<br><button class="btn" onclick="S.i++;show()">Keyingi savol</button>';
+function ans(j){
+const c=qs()[S.i],o=document.querySelectorAll(".opt");
+o.forEach((b,k)=>{b.disabled=true;if(k==c[4])b.classList.add("ok");else if(k==j)b.classList.add("bad")});
+const ok=j==c[4];if(ok)S.sc++;
+document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?"Toʻgʻri!":"Notoʻgʻri. Toʻgʻri javob belgilandi."}</div>`+nextBtn();
+}
+function chk(){
+const c=qs()[S.i],t=document.getElementById("t"),v=t.value.toLowerCase();
+const k=c[4].split(","),hits=k.filter(w=>v.includes(w.toLowerCase())).length;
+const ok=hits>=Math.min(2,k.length);
+t.disabled=true;document.getElementById("chkb").disabled=true;
+if(ok)S.sc++;
+document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Yaxshi, asosiy soʻzlar topildi.":"Asosiy soʻzlar yetarli emas."}</b><br>Namuna javob: ${esc(c[3])}</div>`+nextBtn();
+}
+function cert(){
+const R=S.R[S.p];let s=0,t=0;for(const i in R){s+=R[i][0];t+=R[i][1]}
+const pc=Math.round(s/t*100),d=new Date().toLocaleDateString("uz-UZ");
+app.innerHTML='<button class="back" onclick="show()">← Orqaga</button>'+(pc>=50?`<div class="cert"><p>🏅</p><h2>SERTIFIKAT</h2><p>Ushbu sertifikat egasi</p><div class="nm">${esc(S.name)}</div><p>${P[S.p].n} boʻyicha testni yakunladi.</p><p><b>Natija: ${s} / ${t} (${pc}%)</b></p><p>Sana: ${d}</p></div><p class="sub">Saqlash uchun ekran suratini (skrinshot) oling.</p>`:`<div class="box"><h3>Natija: ${pc}%</h3><p>Sertifikat uchun kamida 50% kerak. Darajalarni qayta yeching.</p></div>`);
+}
+Object.assign(S,{T:{},res:{},over:{},all:[],view:""});
+const WT=[2,4,5,7];
+Object.defineProperty(window,"LIM",{get(){return S.p?P[S.p].q.length*90:7200}});
+Object.defineProperty(window,"MAXP",{get(){return S.p?P[S.p].q.reduce((a,c)=>a+WT[c[0]],0):360}});
+let DB=null,UID=null;
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const tm=()=>S.p&&S.T[S.p]?LIM-Math.floor((Date.now()-S.T[S.p])/1000):0;
+function tick0(){const e=document.getElementById("tm");if(e)e.textContent="⏱ "+fmt(Math.max(0,tm()))}
+setInterval(()=>{if(!S.p||!S.T[S.p]||S.over[S.p])return;if(tm()<=0){S.over[S.p]=true;save(S.p);end();return}tick0()},1000);
+function save(p){
+const R=S.R[p]||{};let pts=0;for(const i in R)pts+=R[i][0];
+const t=Math.min(LIM,Math.floor((Date.now()-S.T[p])/1000)),o=S.res[p];
+if(!o||pts>o.p||(pts==o.p&&t<o.t))S.res[p]={p:pts,t:t};
+if(!DB||!UID)return;
+let tot=0;for(const k in S.res)tot+=S.res[k].p;
+DB.doc("results/"+UID).set({name:S.name,scores:S.res,total:tot,at:Date.now()}).catch(()=>{});
+}
+(async()=>{try{
+if(!window.claude)return;
+DB=await claude.use("db");const u=await claude.use("user");UID=u?await u.id():null;
+if(!DB||!UID)return;
+DB.collection("results").onSnapshot(s=>{S.all=s.docs.map(d=>d.data());if(S.view=="rank")rank()},()=>{});
+const me=await DB.doc("results/"+UID).get();
+if(me.exists)S.res=me.data().scores||{};
+}catch(e){}})();
+function login(){
+app.innerHTML='<h1>Dasturlarni oʻrganish</h1><p class="sub">Ism va familiyangizni yozing. Ism va natijangiz reytingda boshqa ishtirokchilarga koʻrinadi.</p><div class="box"><input id="fn" placeholder="Ism"><input id="ln" placeholder="Familiya"><button class="btn" onclick="enter()">Kirish</button><div id="fb"></div></div>';
+}
+function home(){
+if(!S.name){login();return}
+S.p=null;S.view="";
+app.innerHTML='<h1>Salom, '+esc(S.name)+'</h1><p class="sub">Savollar darajalarga boʻlingan: Oson 2, Oʻrtacha 4, Qiyin 5, Expert 7 ball. Vaqt dasturni birinchi ochganingizdan boshlanadi.</p><div class="grid">'+Object.keys(P).map(k=>`<button class="card" onclick="pick('${k}')"><span>${P[k].i}</span><b>${P[k].n}</b><small>${P[k].q.length} ta savol · ${P[k].q.length*1.5} daqiqa</small></button>`).join("")+'</div><p><button class="btn" onclick="rank()">🏆 Reyting</button></p>';
+}
+function pick(k){
+S.p=k;
+if(S.T[k]&&LIM-Math.floor((Date.now()-S.T[k])/1000)<=0){S.over[k]=true;save(k)}
+if(S.over[k]){end();return}
+if(!S.T[k])S.T[k]=Date.now();
+lv(0);
+}
+function show(){
+if(S.over[S.p]){end();return}
+const q=qs(),c=q[S.i];
+let h=`<button class="back" onclick="home()">← Dasturlar</button><h2>${P[S.p].i} ${P[S.p].n}<small id="tm"></small></h2><div class="tabs">`+L.map((n,i)=>`<button class="tab${i==S.l?" on":""}" onclick="lv(${i})">${n} · ${WT[i]} ball</button>`).join("")+"</div>";
+if(!c){
+const mx=q.length*WT[S.l];
+(S.R[S.p]=S.R[S.p]||{})[S.l]=[S.sc,mx];save(S.p);
+const all=[0,1,2,3].every(i=>S.R[S.p][i]);
+h+=`<div class="box"><h3>Natija: ${S.sc} / ${mx} ball</h3><p class="sub">${all?"Barcha darajalar tugadi!":"Keyingi darajaga oʻting yoki bu darajani qayta ishlang."}</p>${all?'<button class="btn" onclick="end()">Yakuniy natija</button> ':""}<button class="btn" onclick="lv(S.l)">Qayta boshlash</button></div>`;
+h+='<p><button class="btn" onclick="fin()">Yakunlash va natijani bilish</button></p><div id="fz"></div>';
+app.innerHTML=h;tick0();return;
+}
+h+=`<div class="box"><small>Savol ${S.i+1} / ${q.length} · ${WT[S.l]} ball${c[1]=="w"?" · yozma":""}</small><p class="q">${esc(c[2])}</p>`;
+if(c[1]=="m")h+=c[3].map((o,j)=>`<button class="opt" onclick="ans(${j})">${esc(o)}</button>`).join("");
+else h+='<textarea id="t" rows="4" placeholder="Javobingizni yozing"></textarea><button class="btn" id="chkb" onclick="chk()">Tekshirish</button>';
+h+='<div id="fb"></div></div><p><button class="btn" onclick="fin()">Yakunlash va natijani bilish</button></p><div id="fz"></div>';
+app.innerHTML=h;tick0();
+}
+function ans(j){
+if(tm()<=0)return;
+const c=qs()[S.i],o=document.querySelectorAll(".opt");
+o.forEach((b,k)=>{b.disabled=true;if(k==c[4])b.classList.add("ok");else if(k==j)b.classList.add("bad")});
+const ok=j==c[4];if(ok)S.sc+=WT[S.l];
+document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?"Toʻgʻri! +"+WT[S.l]+" ball":"Notoʻgʻri. Toʻgʻri javob belgilandi."}</div>`+nextBtn();
+}
+function chk(){
+if(tm()<=0)return;
+const c=qs()[S.i],t=document.getElementById("t"),v=t.value.toLowerCase();
+const k=c[4].split(","),hits=k.filter(w=>v.includes(w.toLowerCase())).length;
+const ok=hits>=Math.min(2,k.length);
+t.disabled=true;document.getElementById("chkb").disabled=true;
+if(ok)S.sc+=WT[S.l];
+document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Yaxshi! +"+WT[S.l]+" ball":"Asosiy soʼzlar yetarli emas."}</b><br>Namuna javob: ${esc(c[3])}</div>`+nextBtn();
+}
+function end(){
+const p=S.p,R=S.R[p]||{};let pts=0;for(const i in R)pts+=R[i][0];
+save(p);
+const pc=Math.round(pts/MAXP*100);
+app.innerHTML=`<button class="back" onclick="home()">← Dasturlar</button><div class="box"><h3>${P[p].i} ${P[p].n}: ${pts} / ${MAXP} ball (${pc}%)</h3><p class="sub">${S.over[p]?"Vaqt tugadi. ":""}${DB&&UID?"Natija reytingga saqlandi.":"Reyting hozir mavjud emas, natija saqlanmadi."}</p><button class="btn" onclick="cert()">Sertifikat</button> <button class="btn" onclick="keys()">📖 Javoblar</button> <button class="btn" onclick="rank()">🏆 Reyting</button></div>`;
+}
+function cert(){
+const p=S.p,R=S.R[p]||{};let pts=0;for(const i in R)pts+=R[i][0];
+const pc=Math.round(pts/MAXP*100),d=new Date().toLocaleDateString("uz-UZ");
+const lvl=pc>=95?["👑","EXPERT DARAJA"]:pc>=85?["💎","OLIY DARAJA"]:pc>=75?["🥇","3-DARAJA"]:pc>=60?["🥈","2-DARAJA"]:["🥉","1-DARAJA"];
+app.innerHTML='<button class="back" onclick="end()">← Orqaga</button>'+(pc>=50?`<div class="pc"><i class="co a">✦</i><i class="co b">✦</i><i class="co c">✦</i><i class="co d">✦</i><div class="sl s${["🥉","🥈","🥇","💎","👑"].indexOf(lvl[0])}">${lvl[0]}</div><h2 class="tt">SERTIFIKAT</h2><div class="rb">${lvl[1]}</div><p class="it">Ushbu sertifikat taqdim etiladi</p><div class="nm2">${esc(S.name)}</div><p class="tx"><b>${P[p].n}</b> boʻyicha test sinovini muvaffaqiyatli yakunladi</p><div class="st"><div><b>${pts} / ${MAXP}</b><span>Ball</span></div><div><b>${pc}%</b><span>Natija</span></div><div><b>${P[p].q.length}</b><span>Savol</span></div></div><div class="ft"><div><b>${d}</b><span>Sana</span></div><div><b>№ ${(()=>{const h=[...S.name+p+pts].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);return {excel:"EX",word:"WO",scratch:"SC",ppt:"PO",web:"HT"}[p]+"-"+h.toString(36).toUpperCase().padStart(6,"0")})()}</b><span>Sertifikat raqami</span></div></div></div><p class="sub">Saqlash uchun ekran suratini (skrinshot) oling.</p>`:`<div class="box"><h3>Natija: ${pc}%</h3><p>Sertifikat uchun kamida 50% (${Math.ceil(MAXP/2)} ball) kerak.</p></div>`);
+}
+function rank(t){
+S.p=null;S.view="rank";S.tab=t||S.tab||"all";
+const tabs=[["all","Umumiy"]].concat(Object.keys(P).map(k=>[k,P[k].n]));
+const rows=S.all.map(d=>{const s=d.scores||{};const x=S.tab=="all"?{p:d.total||0,t:Object.keys(s).reduce((a,k)=>a+s[k].t,0)}:s[S.tab];return x?{n:d.name||"?",p:x.p,t:x.t}:null}).filter(Boolean).sort((a,b)=>b.p-a.p||a.t-b.t).slice(0,50);
+const tb=rows.length?'<table class="rk"><tr><th>#</th><th>Ism</th><th>Ball</th><th>Vaqt</th></tr>'+rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td>${r.p}</td><td>${fmt(r.t)}</td></tr>`).join("")+"</table>":"<p>Hozircha natijalar yoʻq.</p>";
+app.innerHTML='<button class="back" onclick="home()">← Dasturlar</button><h2>🏆 Reyting</h2><div class="tabs">'+tabs.map(([k,n])=>`<button class="tab${k==S.tab?" on":""}" onclick="rank('${k}')">${esc(n)}</button>`).join("")+'</div><div class="box">'+(DB&&UID?tb:"<p>Reyting hozir mavjud emas.</p>")+"</div>";
+}
+function fin(){
+document.getElementById("fz").innerHTML='<div class="fb bad">Yakunlasangiz, bu dasturni qayta boshlab boʻlmaydi. Davom etasizmi? <button class="btn" onclick="fin2()">Ha, yakunlash</button> <button class="btn" onclick="document.getElementById(\'fz\').innerHTML=\'\'">Yoʻq</button></div>';
+}
+function fin2(){
+const p=S.p,q=qs();
+if(S.i<q.length){const mx=q.length*WT[S.l],R=(S.R[p]=S.R[p]||{}),e=R[S.l];if(!e||S.sc>e[0])R[S.l]=[S.sc,mx]}
+S.over[p]=true;save(p);end();
+}
+function keys(l){
+const p=S.p;S.kl=l==null?(S.kl||0):l;
+const q=P[p].q.filter(x=>x[0]==S.kl);
+app.innerHTML=`<button class="back" onclick="end()">← Natija</button><h2>${P[p].i} ${P[p].n}: javoblar</h2><div class="tabs">`+L.map((n,i)=>`<button class="tab${i==S.kl?" on":""}" onclick="keys(${i})">${n}</button>`).join("")+"</div>"+q.map((c,i)=>`<div class="box" style="margin-bottom:10px"><small>${P[p].q.indexOf(c)+1}-savol</small><p class="q">${esc(c[2])}</p><div class="fb ok"><b>Javob:</b> ${esc(c[1]=="m"?c[3][c[4]]:c[3])}</div></div>`).join("");
+}
+home();
+</script>
+</body>
+</html>
